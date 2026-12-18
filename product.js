@@ -8,11 +8,37 @@ function updateDemo(){
  }else if(demo.id==='orbit'){
  const [name,initials,state,tip]=[['Sem responsável','—','Aguarda resposta','Lia leu a mensagem. A equipe ainda precisa responder.'],['Rafael (você)','RM','Aguarda resposta','Você assumiu a conversa. Seu rascunho está pronto para envio.'],['Júlia','J','Envio bloqueado','Júlia assumiu antes do envio. Salve o rascunho como nota interna para compartilhar com ela.'],['Rafael (você)','RM','Mensagem não enviada','Sem conexão. O rascunho continua aqui para você tentar de novo.']][val('status')]
  demo.dataset.step=val('status');content='<div class="person"><i aria-hidden="true">'+initials+'</i><div>Responsável<b>'+name+'</b></div></div><b class=badge>'+state+'</b><span>'+tip+'</span>'
- }else{
- const minutes=val('slot')-val('walk')
- content='<div class=route><span>Arena A<b>14h45</b></span><i></i><span>Arena C<b>'+(val('walk')===15?'15h00':'14h'+(45+val('walk')))+'</b></span></div><b class="'+(minutes<0?'warning':'good')+'">'+(minutes<0?'Faltam '+(-minutes)+' minutos':minutes===0?'Chegada no início da sessão':minutes+' minutos de folga')+'</b><span>'+(minutes<0?'Você consegue chegar para a sessão das 15h15.':'Você pode reservar este horário.')+'</span>'
  }
  demo.querySelector('output').innerHTML=content
+ if(demo.id==='veria'){
+  demo.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.size==val('size')))
+ }else{
+  let step=val('status')
+  send.textContent=['Assumir conversa','Enviar resposta','Salvar nota interna','Reconectar e reenviar'][step]
+  send.disabled=step!==0&&!draft.value.trim()
+  result.textContent=''
+  draft.readOnly=step===0
+ }
 }
-demo.addEventListener('change',updateDemo)
+const send=demo.querySelector('#send'),draft=demo.querySelector('#draft'),result=demo.querySelector('#result')
+if(send){
+ draft.oninput=()=>{send.disabled=!draft.value.trim();result.textContent=''}
+ send.onclick=()=>{
+  let step=val('status')
+  if(!step){demo.querySelector('[name=status][value="1"]').click();draft.focus();return}
+  let tag=demo.querySelector('.badge')
+  tag.textContent=step===2?'Aguarda resposta':'Respondida'
+  tag.nextElementSibling.textContent=step===2?'Apenas a equipe pode ler esta nota.':'Mensagem enviada na simulação.'
+  result.textContent=(step===2?'Nota interna salva para Júlia — ':'Resposta para Ana — ')+draft.value
+  send.disabled=true
+ }
+}else{
+ demo.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{
+  let choice=demo.querySelector('[name=size][value="'+b.dataset.size+'"]')
+  choice.click()
+  demo.querySelector('details').open=false
+  choice.focus()
+ })
+}
+demo.addEventListener('change',e=>{if(e.target.type==='radio')updateDemo()})
 updateDemo()

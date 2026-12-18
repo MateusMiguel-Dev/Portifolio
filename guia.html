@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fase Local • Combo Expo BH</title><link rel="stylesheet" href="guia.css"></head>
+<body><header><div class="wrap"><a class="brand" href="guia.html" aria-label="Fase Local, início"><svg viewBox="0 0 47 40" width="40" fill="#c1fa31" aria-hidden="true"><path d="M0 31L16 1H47L40 10H23L20 16H34L27 24H16L12 31ZM14 40L21 27H31L28 32H42L35 40Z"/></svg>FASE LOCAL</a>
+<nav aria-label="Convenção"><button data-view="all" aria-pressed="true">Explorar</button><button data-view="saved" aria-pressed="false">Minha agenda <b id="count">0</b></button><button data-view="map" aria-pressed="false">Mapa</button></nav>
+<a href="fase-local.html" class="back">Voltar ao projeto ↗</a></div></header>
+<main class="wrap">
+<div class="line"><strong>Combo Expo BH</strong><span>17 e 18 de julho de 2027</span></div>
+<div id="bill"></div>
+<section id="explore">
+<div class="toolbar"><h1>Programação</h1><div class="days"><button data-day="17" aria-pressed="true">Sáb, 17</button><button data-day="18" aria-pressed="false">Dom, 18</button></div></div>
+<div class="filters"><label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input aria-label="Buscar atividade nos dois dias" type="search" placeholder="Buscar nos dois dias"></label>
+<select id="area" aria-label="Espaço"><option value="">Todos os espaços</option></select>
+<select id="kind" aria-label="Tipo de atividade"><option value="">Todas as atividades</option></select></div>
+<div id="results" role="status"></div><div id="list"></div>
+</section><section id="other" hidden></section>
+<footer>Convenção fictícia · Belo Horizonte, MG<br>Horários de Brasília. A agenda é pessoal e não garante entrada.<br><a href="fase-local.html">Conhecer o projeto ↗</a></footer>
+</main>
+<dialog aria-labelledby="eventTitle"><button id="close" aria-label="Fechar">×</button><div id="info"></div></dialog>
+<script src="guia.js"></script></body></html>
