@@ -58,9 +58,6 @@
 #orbit .badge{font-size:14px;background:#fff0ca;color:#654300;padding:5px 10px;justify-self:start;border-radius:5px}
 #orbit:is([data-step="2"],[data-step="3"]) .badge{background:#ffe6df;color:#852717}
 #fase>div{max-width:620px}
-.game-banner{background:linear-gradient(70deg,#0d0e11ed,transparent 90%),url(assets/vento.jpg) center right/cover;display:flex;justify-content:end;align-items:start;flex-direction:column;min-height:178px;padding:20px;border-radius:10px}
-.game-banner small{color:var(--key)}
-.game-banner strong{font-size:clamp(32px,3vw,54px);letter-spacing:-.06em}
 .route{display:flex;align-items:center;gap:18px;margin-bottom:10px;border-bottom:1px solid #454851;padding-bottom:16px}
 .route b{display:block;margin-top:4px}
 .route i{height:1px;border-top:2px dashed #878b98;flex:1;position:relative}
@@ -70,4 +67,3 @@
 @container(max-width:590px){#veria img{height:245px;object-position:50% 13%}.sample{padding:14px}.game-banner{min-height:154px;padding:14px}.sample output{padding:14px}}
 
 @container(max-width:1050px){#veria img{height:auto;aspect-ratio:1.25;object-position:top}}
-.game-banner small{background:#0d0e11;padding:4px 6px;letter-spacing:0;font-size:12px}.game-banner strong{text-shadow:0 1px 5px #000}.game-banner{background-image:linear-gradient(25deg,#0d0e11ed 4%,#0d0e1170 44%,transparent 78%),url(assets/vento.jpg)}
