@@ -33,3 +33,41 @@
 @media(forced-colors:active){.opts input:checked+span{outline:3px solid Highlight;outline-offset:-5px}}
 
 .orbit .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.opts span{height:100%}
+.sample{font-family:Inter,Arial,sans-serif;font-size:15px;letter-spacing:-.015em;padding:clamp(20px,2.5vw,42px)}
+.kit-grid{grid-template-columns:34% minmax(0,1fr);gap:5%}
+.kit{container-type:inline-size}
+.sample small{font:var(--mono);letter-spacing:.05em}
+#veria{display:grid;grid-template-columns:42% minmax(0,1fr);padding:0}
+#veria img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 12%}
+#veria>div{padding:clamp(16px,2vw,34px);width:100%}
+#veria strong{margin:14px 0 5px;font-size:clamp(28px,2.3vw,42px)}
+#veria output{background:none;padding:0}
+#veria .measure{display:flex;justify-content:space-around;text-align:center;padding:14px 0;background:var(--wash);margin-bottom:8px;font-size:13px}
+#veria .measure b{display:block;font-size:15px;margin-top:4px}
+#veria .opts span{min-width:0}
+#veria output>b{border-top:1px solid #d6cfc4;padding-top:12px}
+#orbit{background:#f1f6f4;padding:clamp(12px,2vw,32px)}
+#orbit>div{max-width:540px;background:white;border:1px solid #cedbd6;padding:clamp(14px,2vw,32px);border-radius:12px}
+.ticket-head{display:flex;align-items:center;gap:12px;font-size:13px;border-bottom:1px solid #cdded6;padding-bottom:18px}
+.ticket-head i{font-style:normal;background:#c6e7df;border-radius:50%;width:46px;height:46px;display:grid;place-items:center;font-weight:bold}
+.ticket-head strong{font-size:19px;margin-bottom:3px}
+.request{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;justify-content:space-between;margin:20px 0;padding-left:14px;border-left:3px solid #006554}
+#orbit .person{font-size:13px;line-height:1.6}
+#orbit .person b{display:block;font-size:16px}
+#orbit output{background:#f3f7f6;gap:14px}
+#orbit .badge{font-size:14px;background:#fff0ca;color:#654300;padding:5px 10px;justify-self:start;border-radius:5px}
+#orbit:is([data-step="2"],[data-step="3"]) .badge{background:#ffe6df;color:#852717}
+#fase>div{max-width:620px}
+.game-banner{background:linear-gradient(70deg,#0d0e11ed,transparent 90%),url(assets/vento.jpg) center right/cover;display:flex;justify-content:end;align-items:start;flex-direction:column;min-height:178px;padding:20px;border-radius:10px}
+.game-banner small{color:var(--key)}
+.game-banner strong{font-size:clamp(32px,3vw,54px);letter-spacing:-.06em}
+.route{display:flex;align-items:center;gap:18px;margin-bottom:10px;border-bottom:1px solid #454851;padding-bottom:16px}
+.route b{display:block;margin-top:4px}
+.route i{height:1px;border-top:2px dashed #878b98;flex:1;position:relative}
+.route i:before,.route i:after{position:absolute;content:"";top:-6px;width:10px;height:10px;background:#c1fa31;border-radius:50%}
+.route i:after{right:0}
+@container(max-width:1050px){#veria{display:block}#veria img{height:265px;object-position:50% 19%}}
+@container(max-width:590px){#veria img{height:245px;object-position:50% 13%}.sample{padding:14px}.game-banner{min-height:154px;padding:14px}.sample output{padding:14px}}
+
+@container(max-width:1050px){#veria img{height:auto;aspect-ratio:1.25;object-position:top}}
+.game-banner small{background:#0d0e11;padding:4px 6px;letter-spacing:0;font-size:12px}.game-banner strong{text-shadow:0 1px 5px #000}.game-banner{background-image:linear-gradient(25deg,#0d0e11ed 4%,#0d0e1170 44%,transparent 78%),url(assets/vento.jpg)}
