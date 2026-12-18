@@ -2,8 +2,8 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orbit • Mateus Miguel</title>
-<meta name="description" content="Como evitar respostas duplicadas ou esquecidas na troca de turno? Um estudo de UX/UI de Mateus Miguel com protótipo interativo.">
-<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="swiss.css?v=klein3"><link rel="stylesheet" href="orbit.css">
+<meta name="description" content="Orbit é um estudo de UX/UI sobre como identificar pendências e evitar respostas duplicadas na troca de turno.">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="swiss.css?v=klein3"><link rel="stylesheet" href="orbit.css?v=2">
 </head><body id="top">
 <header>
   <div class="wrap">
@@ -47,68 +47,45 @@
 <h1>ORBIT<span>.</span></h1>
 <h2>Quem responde na troca de turno?</h2>
 <p>Um estudo sobre atendimento compartilhado.</p>
-<div class="actions"><a class="btn" href="#contexto">Explorar o case ↓</a><a class="link" href="#prototipo">Ver protótipo ↓</a></div></div>
+<div class="actions"><a class="btn" href="#telas">Ver telas ↓</a></div></div>
 <img src="assets/orbit.webp" width="1536" height="1024" alt="Conceito do Orbit no notebook e no celular" fetchpriority="high">
 </div>
 <dl><div><dt>Papel</dt><dd>UX/UI Designer</dd></div><div><dt>Projeto</dt><dd>Estudo autoral</dd></div><div><dt>Fase</dt><dd>Exploração</dd></div></dl>
-<div class="story">
-<aside><strong>Nesta página</strong>
-<a href="#contexto">Contexto</a><a href="#pesquisa">Pesquisa</a><a href="#alternativas">Alternativas</a><a href="#prototipo">Protótipo</a><a href="#proximos">Próximos passos</a></aside>
-<article>
-<section id="contexto"><h2><span>01</span> O contexto.</h2>
-<p class="lead">Lia leu a mensagem de Ana e encerrou o turno. Como Rafael sabe que ela ainda espera uma resposta?</p>
-<small>Cenário simulado</small>
-<div class="line"><div><b>13h54</b>Ana pergunta até que horas pode retirar o pedido.</div><div><b>13h56</b>Lia lê a mensagem e deixa a conversa aberta.</div><div><b>14h00</b>Rafael assume a fila. A loja fecha às 18h.</div></div>
-<p>A leitura é uma ação de Lia. A pendência é da equipe. No protótipo, mantive o aviso “Aguarda resposta” visível mesmo depois da leitura.</p></section>
-<section id="pesquisa"><h2><span>02</span> Pesquisa.</h2>
-<h3>Hipóteses a investigar</h3>
-<p>As entrevistas ainda estão em planejamento. Preparei três perguntas para descobrir onde a troca de turno pode falhar.</p>
-<ol><li><b>Responsabilidade</b>Como a equipe decide quem responde quando duas pessoas abrem a mesma conversa?</li>
-<li><b>Contexto</b>Onde o próximo atendente procura o que já foi combinado?</li>
-<li><b>Visibilidade</b>Como uma mensagem já lida volta à atenção de quem assume a fila?</li></ol>
-<details><summary>Plano de pesquisa • 5 dias</summary>
-<p><b>Dia 1.</b> Alinhar prazos com uma pessoa de Operações e verificar com uma de Engenharia quais eventos ficam registrados. Solicitar dados anonimizados de 90 dias, se disponíveis.</p>
-<p><b>Dias 2 e 3.</b> Ouvir oito atendentes e dois supervisores separadamente, com consentimento. Pedir que reconstruam uma passagem difícil e outra que funcionou bem, sem revelar dados de clientes.</p>
-<p><b>Dias 4 e 5.</b> Comparar os relatos com horários de leitura, atribuição e resposta por turno. Se o problema for falta de cobertura, testar primeiro uma mudança de escala.</p></details>
-<h3>O que pode passar despercebido na fila?</h3>
-<p>Analisei três relatos públicos sobre redistribuição e leitura de mensagens. Eles descrevem situações específicas de outras equipes. Não sabemos com que frequência elas ocorrem no público do Orbit.</p>
-<div class="refs">
-<h4>Uma pendência escondida em um contador</h4>
-<p>Na <a href="https://community.intercom.com/helpdesk-9/how-can-we-better-deal-with-reassigned-conversations-on-round-robin-734">comunidade do Intercom</a>, uma equipe contou que precisava vigiar o contador da caixa coletiva quando uma conversa voltava para a fila. Uma saída sugerida foi definir quem revisa a caixa periodicamente.</p>
-<h4>Um sinal de leitura ambíguo</h4>
-<p>Um <a href="https://github.com/chatwoot/chatwoot/issues/14445">relato sobre o Chatwoot 4.12.0</a> descreve conversas que voltavam a aparecer como não lidas após uma ação interna, mesmo quando o cliente já tinha recebido uma resposta.</p>
-<h4>Uma equipe com funções alternadas</h4>
-<p>Em <a href="https://community.intercom.com/ideas/auto-assign-based-on-shifts-13901">outro relato no Intercom</a>, a equipe alternava entre o atendimento e outras tarefas. Para usar a distribuição automática, cada pessoa precisava atualizar a própria disponibilidade várias vezes ao dia.</p>
-</div>
-<p class="lead">Na primeira versão, eu já entregava a conversa aberta. Isso escondia uma decisão anterior. Qual conversa abrir?</p>
-<p>Criei uma fila com quatro situações. Ela mostra separadamente quem deve agir e quem assumiu o atendimento. A disponibilidade dos colegas ainda é simulada. Antes de automatizar a distribuição, quero entender como a equipe sinaliza o fim do turno.</p>
-<h3>O que seis ferramentas fazem</h3>
-<p>Comparei as regras descritas nas centrais de ajuda. Elas apontam três momentos em que o sistema pode intervir.</p>
-<div class="refs">
-<h4>Antes da resposta</h4>
-<p>O <a href="https://support.zendesk.com/hc/en-us/articles/9186264597146-Avoiding-agent-collision">Zendesk</a> indica quando outro agente está no chamado. O <a href="https://www.chatwoot.com/hc/user-guide/articles/1732243644-preventing-agent-collision">Chatwoot</a> mostra quando alguém está digitando.</p>
-<h4>Ao assumir</h4>
-<p>O <a href="https://www.jivochat.com.br/help/agentapp/central-de-atendimento.html">JivoChat</a> permite aceitar uma conversa da fila. No <a href="https://www.intercom.com/help/en/articles/6274899-get-started-with-intercom-inbox">Intercom</a>, o atendente pode configurar a atribuição automática ao responder.</p>
-<h4>Na hora do envio</h4>
-<p>O <a href="https://docs.helpscout.com/article/99-prevent-duplicate-replies-with-collision-detection">Help Scout</a> interrompe a resposta se a conversa mudou durante a escrita. O <a href="https://support.freshdesk.com/support/solutions/articles/218076-how-to-prevent-reply-clashes">Freshdesk</a> pode bloquear o envio quando há respostas novas que o agente ainda não viu.</p></div>
-<p class="lead">Ver alguém digitando não garante que a pessoa vai enviar. No Orbit, quero testar em que momento a responsabilidade deve passar da equipe para uma pessoa.</p></section>
-<section id="alternativas"><h2><span>03</span> Alternativas.</h2>
-<p>Mudei o momento da atribuição e mantive a mesma tarefa para comparar o esforço e o risco de retrabalho.</p>
-<div class="pair"><div><div class="sample"><i>Conversa sem responsável</i><em>Assumir conversa</em></div><h3>A · Antes de escrever</h3><p>Explicita quem vai agir mais cedo. Se o atendente sair sem responder, a equipe precisa recuperar a conversa.</p></div>
-<div><div class="sample"><i>Pode retirar até as 18h.</i><em>Assumir e enviar</em></div><h3>B · Ao enviar</h3><p>Elimina um clique, mas duas pessoas podem escrever ao mesmo tempo. Em caso de conflito, preservo o rascunho para uma nota interna.</p></div></div>
-<details><summary>Como tratar ações simultâneas?</summary><p>O protótipo simula a disputa. Em produção, o servidor precisaria confirmar a atribuição antes de liberar a resposta. Se a conexão cair depois do envio, seria preciso consultar o estado da mensagem antes de tentar de novo.</p></details></section>
-<section id="prototipo"><h2><span>04</span> Protótipo.</h2><h3>1. Escolher uma conversa</h3>
-<p>Abra a fila e escolha quem precisa de atendimento. O registro local mostra a ordem das escolhas. Para testar com outra pessoa, envie o link da fila antes de mostrar este case.</p>
-<a class="btn" style="background:white;color:#002fa7" href="orbit-fila.html" target="_blank" rel="noopener">Testar a fila ↗</a>
-<h3>2. Responder à cliente</h3>
-<p>Teste as versões A e B com a mesma pergunta da Ana. Selecione “Outra pessoa assume” para simular a disputa. Os dados são fictícios e as mensagens ficam no navegador.</p>
-<a class="link" href="orbit-teste.html" target="_blank" rel="noopener">Abrir em outra aba ↗</a>
-<iframe loading="lazy" title="Simulação interativa do Orbit" src="orbit-teste.html"></iframe></section>
-<section id="proximos"><h2><span>05</span> Próximos passos.</h2>
-<p class="lead">Depois de um conflito, a pessoa sabe dizer o que chegou à Ana?</p>
-<p>Na tarefa da fila, vou registrar a primeira escolha sem ajuda e perguntar que informação orientou a decisão. Como a tela explica cada escolha, as próximas tentativas servirão para observar a recuperação após um erro.</p>
-<p>Se as entrevistas confirmarem a dúvida sobre quem responde, vou alternar a ordem das versões nos testes. Vou observar quem conclui sem ajuda e quem confunde um envio bloqueado com uma mensagem entregue.</p>
-<p>Se a solução for implementada, quero comparar a proporção de conversas com respostas duplicadas em turnos equivalentes, acompanhando também o tempo até a primeira resposta e a fila sem responsável.</p></section>
-</article></div></main>
-<footer class="wrap"><a href="./#projetos">← Todos os projetos</a><a href="#top">Voltar ao topo ↑</a></footer>
-<script src="orbit.js"></script></body></html>
+
+<section id="contexto" class="split">
+<h2><span>01</span> O problema.</h2>
+<div><p class="lead">Lia leu a pergunta de Ana sobre a retirada de um pedido. O turno acabou antes que ela respondesse.</p>
+<p>Ao assumir a fila, como Rafael descobre que Ana ainda espera uma resposta e se alguém já está cuidando do pedido?</p></div>
+</section>
+<section id="pesquisa" class="split">
+<h2><span>02</span> Pontos de estudo.</h2>
+<div><p>Relatos públicos e a análise de seis ferramentas de atendimento orientaram três decisões de design. Elas ainda precisam ser testadas com atendentes.</p>
+<ul>
+<li><h3>O que ainda está pendente?</h3>Separei a leitura da mensagem do status da conversa. “Aguarda resposta” continua visível mesmo depois que alguém abre o chat.</li>
+<li><h3>Quem vai responder?</h3>Mostrei o responsável na fila e explorei dois momentos para assumir a conversa, antes de escrever ou ao enviar.</li>
+<li><h3>E se duas pessoas responderem?</h3>Se outra pessoa assumir primeiro, a interface avisa que a resposta não foi enviada e preserva o rascunho como opção de nota interna.</li>
+</ul>
+<details><summary>Fontes do estudo</summary>
+<p>Relatos de uso</p><div class="sources">
+<a href="https://community.intercom.com/helpdesk-9/how-can-we-better-deal-with-reassigned-conversations-on-round-robin-734">Redistribuição de conversas</a>
+<a href="https://github.com/chatwoot/chatwoot/issues/14445">Status de leitura</a>
+<a href="https://community.intercom.com/ideas/auto-assign-based-on-shifts-13901">Disponibilidade por turno</a></div>
+<p>Ferramentas analisadas</p><div class="sources"><a href="https://support.zendesk.com/hc/en-us/articles/9186264597146-Avoiding-agent-collision">Zendesk</a>
+<a href="https://www.chatwoot.com/hc/user-guide/articles/1732243644-preventing-agent-collision">Chatwoot</a>
+<a href="https://www.jivochat.com.br/help/agentapp/central-de-atendimento.html">JivoChat</a>
+<a href="https://www.intercom.com/help/en/articles/6274899-get-started-with-intercom-inbox">Intercom</a>
+<a href="https://docs.helpscout.com/article/99-prevent-duplicate-replies-with-collision-detection">Help Scout</a>
+<a href="https://support.freshdesk.com/support/solutions/articles/218076-how-to-prevent-reply-clashes">Freshdesk</a></div>
+</details></div></section>
+<section id="telas">
+<h2><span>03</span> Telas do Orbit.</h2>
+<p>Versão em estudo · Dados fictícios</p>
+<figure><picture><source media="(max-width: 740px)" srcset="assets/orbit-fila-mobile.webp" width="792" height="1134">
+<img src="assets/orbit-fila.webp" width="2080" height="904" alt="Fila com quatro conversas. Ana espera uma resposta e está sem responsável. Bruno já está com Júlia."></picture>
+<figcaption>Fila da equipe</figcaption></figure>
+<div class="duo">
+<figure><img src="assets/orbit-resposta.webp" width="796" height="904" alt="Atendente assume a conversa e prepara uma resposta sobre o horário de retirada."><figcaption>Conversa assumida antes da escrita</figcaption></figure>
+<figure><img src="assets/orbit-conflito.webp" width="796" height="1070" alt="Aviso de que Rafael assumiu a conversa. O texto não foi enviado e pode virar uma nota interna."><figcaption>Conflito de envio e rascunho preservado</figcaption></figure>
+</div></section>
+</main><footer class="wrap"><a href="./#projetos">← Todos os projetos</a><a href="#top">Voltar ao topo ↑</a></footer>
+<script src="orbit.js?v=2"></script></body></html>
