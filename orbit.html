@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orbit • Mateus Miguel</title>
 <meta name="description" content="Orbit é um estudo de UX/UI sobre como identificar pendências e evitar respostas duplicadas na troca de turno.">
-<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="swiss.css?v=klein3"><link rel="stylesheet" href="orbit.css?v=3">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="swiss.css?v=klein4"><link rel="stylesheet" href="orbit.css?v=3">
 </head><body id="top">
 <header>
   <div class="wrap">
@@ -48,7 +48,19 @@
 <h2>Quem responde na troca de turno?</h2>
 <p>Um estudo sobre atendimento compartilhado.</p>
 <div class="actions"><a class="btn" href="#telas">Ver telas ↓</a></div></div>
-<img src="assets/orbit.webp" width="1536" height="1024" alt="Conceito do Orbit no notebook e no celular" fetchpriority="high">
+<svg class="orbit-devices" viewBox="0 0 1536 1024" role="img" aria-label="Orbit no notebook e no celular. Rafael prepara uma resposta para Ana sobre a retirada do pedido.">
+  <defs>
+    <clipPath id="orbit-laptop"><path d="M250 264.5H1152L1154 390Q1134 401 1134 437V780.5H240Z"/></clipPath>
+    <clipPath id="orbit-phone"><path d="M1186 400H1225Q1227 400 1227 405Q1228 419 1241 419H1308Q1322 419 1322 405Q1322 400 1326 400H1364Q1401.5 400 1401.5 438L1402.5 884Q1402.5 919 1367 919H1184Q1149 919 1149 884L1148.5 438Q1148.5 400 1186 400Z"/></clipPath>
+  </defs>
+  <image href="assets/orbit.webp" width="1536" height="1024"/>
+  <image href="assets/orbit/desktop-2.webp" x="239" y="264" width="916" height="517" preserveAspectRatio="none" clip-path="url(#orbit-laptop)"/>
+  <g clip-path="url(#orbit-phone)">
+    <image href="assets/orbit/celular-3.webp" x="1148" y="403" width="255" height="510" preserveAspectRatio="none"/>
+    <path fill="#fff" d="M1148 399H1403V404H1148ZM1148 912H1403V920H1148Z"/>
+    <rect x="1220" y="912" width="113" height="3" rx="1.5" fill="#101010"/>
+  </g>
+</svg>
 </div>
 <dl><div><dt>Papel</dt><dd>UX/UI Designer</dd></div><div><dt>Projeto</dt><dd>Estudo autoral</dd></div><div><dt>Fase</dt><dd>Alta fidelidade</dd></div></dl>
 
