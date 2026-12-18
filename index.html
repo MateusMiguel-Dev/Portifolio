@@ -12,10 +12,8 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="swiss.css">
+<link rel="preload" href="assets/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="swiss.css?v=klein2">
 
 </head>
 <body>
@@ -63,9 +61,9 @@
   <div class="wrap">
     <div class="hero-layout">
       <div class="hero-inner">
-        <p class="hero-kicker">UX/UI Designer</p>
-        <h1 class="name" aria-label="Mateus Miguel">Mateus<br>Miguel<span>.</span></h1>
-        <p class="desc">Desenho interfaces para apps e sistemas, do primeiro fluxo ao último detalhe.</p>
+        <p class="hero-kicker">UX/UI Designer   /   Brasil</p>
+        <h1 class="name" aria-label="Mateus Miguel">Mateus<br><span>Miguel</span></h1>
+        <p class="desc">Desenho fluxos e interfaces para apps financeiros e sistemas internos.</p>
         <div class="cta-row">
           <a href="#projetos" class="btn btn-primary">Ver projetos
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -73,7 +71,7 @@
         </div>
       </div>
 
-      <div class="hand"><img src="assets/hand.webp" width="1774" height="887" alt="" fetchpriority="high"><a class="touch" href="#projetos" aria-label="Ver projetos"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0v100M0 50h100M15 15l70 70M15 85l70-70" stroke="currentColor" stroke-width="16"/></svg></a></div>
+      <img class="collage" src="assets/klein.webp" width="1254" height="1254" alt="" fetchpriority="high">
     </div>
   </div>
 </section>
@@ -82,11 +80,19 @@
     <div class="section-head">
       <div>
         <h2>Projetos selecionados</h2>
-        <p class="sub">Uma seleção de projetos e experiências que mostram como penso, estruturo e entrego soluções.</p>
+        </div>
+      <div class="views">
+        <button type="button" id="gallery" aria-pressed="true">Galeria</button> /
+        <button type="button" id="list" aria-pressed="false">Lista</button>
       </div>
 
     </div>
 
+    <div class="pager">
+      <button type="button" id="prev" aria-label="Projeto anterior">←</button>
+      <output id="count">01 / 06</output>
+      <button type="button" id="next" aria-label="Próximo projeto">→</button>
+    </div>
     <div class="project-grid">
 
       <a class="project-card" href="https://www.figma.com/design/00obVi8MvtbIueV6337nnU/Desenvolvimentos?node-id=172-263" target="_blank" rel="noopener noreferrer" aria-label="Abrir projeto Cronos">
@@ -723,8 +729,8 @@
   const languageToggle = document.getElementById('languageToggle');
   let currentLanguage = saved.getItem('portfolio-language') === 'en' ? 'en' : 'pt';
   const translations = {
-    pt: { nav:['Início','Projetos','Sobre','Artigos','Contato'], heroTitle:'Desenho interfaces para apps e sistemas, do primeiro fluxo ao último detalhe.', heroPrimary:'Ver projetos', heroSecondary:'Entrar em contato', processTitle:'Meu processo de design', processSub:'Um processo adaptável para entender, estruturar, validar e evoluir soluções.', projectsTitle:'Projetos selecionados', projectsSub:'Uma seleção de projetos e experiências que mostram como penso, estruturo e entrego soluções.', aboutTitle:'Design com propósito e atenção aos detalhes.', aboutLink:'Conheça minha trajetória', articlesTitle:'Conteúdos e Insights', articlesSub:'Ideias, ferramentas e práticas relevantes para quem trabalha com UX/UI', ctaTitle:'Vamos criar juntos?', ctaSub:'Tem um projeto, uma ideia ou uma oportunidade? Fale comigo pelo canal que preferir.', ctaButton:'Entrar em contato comigo', cv:'Baixar currículo', lang:'PT'},
-    en: { nav:['Home','Projects','About','Articles','Contact'], heroTitle:'I design interfaces for apps and systems, from the first user flow to the last detail.', heroPrimary:'View projects', heroSecondary:'Get in touch', processTitle:'My design process', processSub:'An adaptable process to understand, structure, validate, and evolve solutions.', projectsTitle:'Selected projects', projectsSub:'A selection of projects and experiences that show how I think, structure, and deliver solutions.', aboutTitle:'Design with purpose and attention to detail.', aboutLink:'Explore my journey', articlesTitle:'Articles & Insights', articlesSub:'Ideas, tools, and practices for UX/UI professionals', ctaTitle:"Let's create something great together.", ctaSub:'Have a project, an idea, or an opportunity? Reach out through whichever channel you prefer.', ctaButton:'Get in touch', cv:'Download resume', lang:'EN'}
+    pt: { nav:['Início','Projetos','Sobre','Artigos','Contato'], heroTitle:'Desenho fluxos e interfaces para apps financeiros e sistemas internos.', heroPrimary:'Ver projetos', heroSecondary:'Entrar em contato', processTitle:'Meu processo de design', processSub:'Um processo adaptável para entender, estruturar, validar e evoluir soluções.', projectsTitle:'Projetos selecionados', projectsSub:'Uma seleção de projetos e experiências que mostram como penso, estruturo e entrego soluções.', aboutTitle:'Design com propósito e atenção aos detalhes.', aboutLink:'Conheça minha trajetória', articlesTitle:'Conteúdos e Insights', articlesSub:'Ideias, ferramentas e práticas relevantes para quem trabalha com UX/UI', ctaTitle:'Vamos criar juntos?', ctaSub:'Tem um projeto, uma ideia ou uma oportunidade? Fale comigo pelo canal que preferir.', ctaButton:'Entrar em contato comigo', cv:'Baixar currículo', lang:'PT'},
+    en: { nav:['Home','Projects','About','Articles','Contact'], heroTitle:'I design flows and interfaces for financial apps and internal tools.', heroPrimary:'View projects', heroSecondary:'Get in touch', processTitle:'My design process', processSub:'An adaptable process to understand, structure, validate, and evolve solutions.', projectsTitle:'Selected projects', projectsSub:'A selection of projects and experiences that show how I think, structure, and deliver solutions.', aboutTitle:'Design with purpose and attention to detail.', aboutLink:'Explore my journey', articlesTitle:'Articles & Insights', articlesSub:'Ideas, tools, and practices for UX/UI professionals', ctaTitle:"Let's create something great together.", ctaSub:'Have a project, an idea, or an opportunity? Reach out through whichever channel you prefer.', ctaButton:'Get in touch', cv:'Download resume', lang:'EN'}
   };
   const projectTranslations = {
     pt:[
@@ -752,7 +758,7 @@
     pt:{title:'Meu processo de design',sub:'Um processo adaptável para entender, estruturar, validar e evoluir soluções.',steps:[['Descobrir','Entendo o problema, usuários e o contexto através de pesquisa.'],['Definir','Organizo informações e estruturo a solução com foco no usuário.'],['Desenvolver','Crio wireframes e protótipos para validar as soluções.'],['Entregar','Entrego interfaces funcionais, acessíveis e prontas para dev.'],['Evoluir','Acompanho os resultados e busco melhorias contínuas.']]},
     en:{title:'My design process',sub:'An adaptable process to understand, structure, validate, and evolve solutions.',steps:[['Discover','I understand the problem, users, and context through research.'],['Define','I organize information and structure the solution around user needs.'],['Develop','I create wireframes and prototypes to validate solutions.'],['Deliver','I deliver functional, accessible interfaces ready for development.'],['Evolve','I follow results and look for continuous improvements.']] }
   };
-  const heroEyebrowTranslations = {pt:'UX/UI Designer',en:'UX/UI Designer'};
+  const heroEyebrowTranslations = {pt:'UX/UI Designer   /   Brasil',en:'UX/UI Designer   /   Brazil'};
   const blogVisualTranslations = {pt:['PESQUISA','SISTEMA','CONTEÚDO','ACESSIBILIDADE','PRODUTO','ANALYTICS','DESIGN + IA'],en:['RESEARCH','SYSTEM','CONTENT','INCLUSIVE','PRODUCT','ANALYTICS','DESIGN + AI']};
   const trajectoryContent = {
     pt:{
@@ -790,12 +796,16 @@
   };
 
   function applyLanguage(lang){
-    document.querySelector('.touch').setAttribute('aria-label',lang==='en'?'View projects':'Ver projetos');
     currentLanguage=lang; const t=translations[lang];
     const nav=document.querySelectorAll('nav a'); t.nav.forEach((v,i)=>{if(nav[i])nav[i].textContent=v;});
     const mobile=document.querySelectorAll('.mobile-nav a'); t.nav.forEach((v,i)=>{if(mobile[i])mobile[i].textContent=v;});
     const heroTitle=document.querySelector('.hero .hero-inner .desc'); if(heroTitle)heroTitle.textContent=t.heroTitle;
     const heroBtns=document.querySelectorAll('.hero .cta-row .btn'); if(heroBtns[0])heroBtns[0].childNodes[0].textContent=t.heroPrimary+' '; if(heroBtns[1])heroBtns[1].childNodes[0].textContent=t.heroSecondary+' ';
+    const english=lang==='en';
+    document.querySelector('#gallery').textContent=english?'Gallery':'Galeria';
+    document.querySelector('#list').textContent=english?'List':'Lista';
+    document.querySelector('#prev').ariaLabel=english?'Previous project':'Projeto anterior';
+    document.querySelector('#next').ariaLabel=english?'Next project':'Próximo projeto';
     const pTitle=document.querySelector('#projetos .section-head h2'); if(pTitle)pTitle.textContent=t.projectsTitle;
     const pSub=document.querySelector('#projetos .section-head .sub'); if(pSub)pSub.textContent=t.projectsSub;
     const aTitle=document.querySelector('#sobre .about-grid h2'); if(aTitle)aTitle.textContent=t.aboutTitle;
@@ -832,5 +842,74 @@
   // O currículo será servido pelo arquivo relativo "curriculo.pdf" no mesmo diretório da página.
 </script>
 
+<script>
+(() => {
+  const section = document.querySelector('#projetos');
+  const track = section.querySelector('.project-grid');
+  const cards = [...track.children];
+  const [gallery, list, prev, next] = section.querySelectorAll('button');
+  const counter = section.querySelector('output');
+  const pad = n => String(n).padStart(2,'0');
+  let current = 0;
+  function update() {
+    if (section.classList.contains('listing')) return;
+    const step = cards[1].offsetLeft - cards[0].offsetLeft;
+    current = Math.max(0,Math.min(cards.length-1,Math.round(track.scrollLeft/step)));
+    counter.value = pad(current+1)+' / '+pad(cards.length);
+    prev.disabled = current===0;
+    next.disabled = current===cards.length-1;
+  }
+  function go(index,behavior='auto') {
+    const card = cards[index];
+    if (card) track.scrollTo({left:card.offsetLeft-cards[0].offsetLeft,behavior});
+  }
+  function mode(isList) {
+    section.classList.toggle('listing',isList);
+    gallery.setAttribute('aria-pressed',!isList);
+    list.setAttribute('aria-pressed',isList);
+    if (!isList) go(current,'instant');
+  }
+  gallery.onclick=()=>mode(false);
+  list.onclick=()=>mode(true);
+  prev.onclick=()=>go(current-1);
+  next.onclick=()=>go(current+1);
+  track.addEventListener('scroll',update,{passive:true});
+  track.addEventListener('focusin',e=>{
+    if (!section.classList.contains('listing') && e.target.matches(':focus-visible')) go(cards.indexOf(e.target),'instant');
+  });
+  track.addEventListener('keydown', e=>{
+    if (section.classList.contains('listing') || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    cards[current+(e.key==='ArrowLeft'?-1:1)]?.focus({preventScroll:true});
+  });
+  let drag, moved=false;
+  track.ondragstart=()=>false;
+  track.onpointerdown=e=>{
+    moved=false;
+    if (e.pointerType==='mouse' && e.button===0 && !section.classList.contains('listing'))
+      drag={x:e.clientX,left:track.scrollLeft};
+  };
+  track.onpointermove=e=>{
+    if (!drag || !e.buttons) return;
+    const dx=e.clientX-drag.x;
+    if (!moved && Math.abs(dx)<6) return;
+    if (!moved) {
+      moved=true;
+      track.setPointerCapture(e.pointerId);
+      track.classList.add('dragging');
+    }
+    track.scrollLeft=drag.left-dx;
+  };
+  track.onpointerup=track.onpointercancel=track.onpointerleave=()=>{
+    if (!drag) return;
+    drag=null;
+    update();
+    track.classList.remove('dragging');
+    if (moved) go(current);
+  };
+  track.addEventListener('click',e=>{if (moved && e.detail) e.preventDefault()},true);
+  update();
+})();
+</script>
 </body>
 </html>
