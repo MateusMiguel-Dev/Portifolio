@@ -40,7 +40,7 @@ section{padding:clamp(55px,6vw,104px) 0;border-bottom:1px solid}
 .hero-kicker,.eyebrow,.period,.project-index,.tag,.step-num,.blog-tag,.article-drawer-kicker,.article-drawer-meta,.copy,.blog-thumb{font:var(--mono);text-transform:uppercase;letter-spacing:.035em}
 .hero-kicker{white-space:pre;font-size:clamp(14px,1.35vw,24px);letter-spacing:.08em;margin-bottom:2vw}
 .name{font-size:min(12vw,213px);text-transform:uppercase;letter-spacing:-.057em;line-height:.84;margin-left:-.044em}
-.name span{color:var(--accent)}.name span::after{content:"";display:inline-block;width:.13em;height:.13em;background:currentColor;margin-left:.09em}
+.name span{white-space:nowrap;color:var(--accent)}.name span::after{content:"";display:inline-block;width:.13em;height:.13em;background:currentColor;margin-left:.09em}
 .desc{font-size:clamp(18px,2vw,35px);line-height:1.13;letter-spacing:-.045em;font-weight:600;max-width:33ch;margin:clamp(20px,1.9vw,34px) 0}
 .hero .btn,#downloadCv{border-radius:0}
 .hero .btn{font-size:clamp(16px,1.35vw,24px);padding:.68em 1.35em}
