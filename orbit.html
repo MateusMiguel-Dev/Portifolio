@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit • Mateus Miguel</title>
+<meta name="description" content="Como evitar respostas duplicadas ou esquecidas na troca de turno? Um estudo de UX/UI de Mateus Miguel com protótipo interativo.">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="swiss.css?v=klein3"><link rel="stylesheet" href="orbit.css">
+</head><body id="top">
+<header>
+  <div class="wrap">
+    <a href="./#inicio" class="brand"><img width="46" height="40" src="assets/mark.svg" alt="Mateus Miguel"></a>
+
+    <nav>
+      <ul>
+        <li><a href="./#inicio" >Início</a></li>
+        <li><a href="./#projetos" class="active">Projetos</a></li>
+        <li><a href="./#sobre">Sobre</a></li>
+        <li><a href="./#artigos">Artigos</a></li>
+        <li><a href="./#contato">Contato</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-right">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Ativar modo claro" aria-pressed="false">
+         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.2" y1="4.2" x2="5.6" y2="5.6"/><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.2" y1="19.8" x2="5.6" y2="18.4"/><line x1="18.4" y1="5.6" x2="19.8" y2="4.2"/></svg>
+       </button>
+      
+      <a href="curriculo.pdf" class="btn btn-primary" id="downloadCv" download="Mateus-Miguel-Curriculo.pdf" aria-label="Baixar currículo em PDF" title="Baixar currículo em PDF"><span>Baixar currículo</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><polyline points="7 12 12 17 17 12"/><line x1="4" y1="21" x2="20" y2="21"/></svg>
+      </a>
+      <button class="burger" id="burgerBtn" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="./#inicio">Início</a>
+    <a href="./#projetos">Projetos</a>
+    <a href="./#sobre">Sobre</a>
+    <a href="./#artigos">Artigos</a>
+    <a href="./#contato">Contato</a>
+  </div>
+</header>
+<main class="wrap">
+<div class="intro">
+<div><a class="back" href="./#projetos">← Todos os projetos</a>
+<h1>ORBIT<span>.</span></h1>
+<h2>Quem responde na troca de turno?</h2>
+<p>Um estudo sobre atendimento compartilhado.</p>
+<div class="actions"><a class="btn" href="#contexto">Explorar o case ↓</a><a class="link" href="#prototipo">Ver protótipo ↓</a></div></div>
+<img src="assets/orbit.webp" width="1536" height="1024" alt="Conceito do Orbit no notebook e no celular" fetchpriority="high">
+</div>
+<dl><div><dt>Papel</dt><dd>UX/UI Designer</dd></div><div><dt>Projeto</dt><dd>Estudo autoral</dd></div><div><dt>Fase</dt><dd>Exploração</dd></div></dl>
+<div class="story">
+<aside><strong>Nesta página</strong>
+<a href="#contexto">Contexto</a><a href="#pesquisa">Pesquisa</a><a href="#alternativas">Alternativas</a><a href="#prototipo">Protótipo</a><a href="#proximos">Próximos passos</a></aside>
+<article>
+<section id="contexto"><h2><span>01</span> O contexto.</h2>
+<p class="lead">Lia leu a mensagem de Ana e encerrou o turno. Como Rafael sabe que ela ainda espera uma resposta?</p>
+<small>Cenário simulado</small>
+<div class="line"><div><b>13h54</b>Ana pergunta até que horas pode retirar o pedido.</div><div><b>13h56</b>Lia lê a mensagem e deixa a conversa aberta.</div><div><b>14h00</b>Rafael assume a fila. A loja fecha às 18h.</div></div>
+<p>A leitura é uma ação de Lia. A pendência é da equipe. No protótipo, mantive o aviso “Aguarda resposta” visível mesmo depois da leitura.</p></section>
+<section id="pesquisa"><h2><span>02</span> Pesquisa.</h2>
+<h3>Hipóteses a investigar</h3>
+<p>As entrevistas ainda estão em planejamento. Preparei três perguntas para descobrir onde a troca de turno pode falhar.</p>
+<ol><li><b>Responsabilidade</b>Como a equipe decide quem responde quando duas pessoas abrem a mesma conversa?</li>
+<li><b>Contexto</b>Onde o próximo atendente procura o que já foi combinado?</li>
+<li><b>Visibilidade</b>Como uma mensagem já lida volta à atenção de quem assume a fila?</li></ol>
+<details><summary>Plano de pesquisa • 5 dias</summary>
+<p><b>Dia 1.</b> Alinhar prazos com uma pessoa de Operações e verificar com uma de Engenharia quais eventos ficam registrados. Solicitar dados anonimizados de 90 dias, se disponíveis.</p>
+<p><b>Dias 2 e 3.</b> Ouvir oito atendentes e dois supervisores separadamente, com consentimento. Pedir que reconstruam uma passagem difícil e outra que funcionou bem, sem revelar dados de clientes.</p>
+<p><b>Dias 4 e 5.</b> Comparar os relatos com horários de leitura, atribuição e resposta por turno. Se o problema for falta de cobertura, testar primeiro uma mudança de escala.</p></details>
+<h3>O que seis ferramentas fazem</h3>
+<p>Comparei as regras descritas nas centrais de ajuda. Elas apontam três momentos em que o sistema pode intervir.</p>
+<div class="refs">
+<h4>Antes da resposta</h4>
+<p>O <a href="https://support.zendesk.com/hc/en-us/articles/9186264597146-Avoiding-agent-collision">Zendesk</a> indica quando outro agente está no chamado. O <a href="https://www.chatwoot.com/hc/user-guide/articles/1732243644-preventing-agent-collision">Chatwoot</a> mostra quando alguém está digitando.</p>
+<h4>Ao assumir</h4>
+<p>O <a href="https://www.jivochat.com.br/help/agentapp/central-de-atendimento.html">JivoChat</a> permite aceitar uma conversa da fila. No <a href="https://www.intercom.com/help/en/articles/6274899-get-started-with-intercom-inbox">Intercom</a>, o atendente pode configurar a atribuição automática ao responder.</p>
+<h4>Na hora do envio</h4>
+<p>O <a href="https://docs.helpscout.com/article/99-prevent-duplicate-replies-with-collision-detection">Help Scout</a> interrompe a resposta se a conversa mudou durante a escrita. O <a href="https://support.freshdesk.com/support/solutions/articles/218076-how-to-prevent-reply-clashes">Freshdesk</a> pode bloquear o envio quando há respostas novas que o agente ainda não viu.</p></div>
+<p class="lead">Ver alguém digitando não garante que a pessoa vai enviar. No Orbit, quero testar em que momento a responsabilidade deve passar da equipe para uma pessoa.</p></section>
+<section id="alternativas"><h2><span>03</span> Alternativas.</h2>
+<p>Mudei o momento da atribuição e mantive a mesma tarefa para comparar o esforço e o risco de retrabalho.</p>
+<div class="pair"><div><div class="sample"><i>Conversa sem responsável</i><em>Assumir conversa</em></div><h3>A · Antes de escrever</h3><p>Explicita quem vai agir mais cedo. Se o atendente sair sem responder, a equipe precisa recuperar a conversa.</p></div>
+<div><div class="sample"><i>Pode retirar até as 18h.</i><em>Assumir e enviar</em></div><h3>B · Ao enviar</h3><p>Elimina um clique, mas duas pessoas podem escrever ao mesmo tempo. Em caso de conflito, preservo o rascunho para uma nota interna.</p></div></div>
+<details><summary>Como tratar ações simultâneas?</summary><p>O protótipo simula a disputa. Em produção, o servidor precisaria confirmar a atribuição antes de liberar a resposta. Se a conexão cair depois do envio, seria preciso consultar o estado da mensagem antes de tentar de novo.</p></details></section>
+<section id="prototipo"><h2><span>04</span> Protótipo.</h2><p>Teste as versões A e B com a mesma pergunta da Ana. Selecione “Outra pessoa assume” para simular a disputa. Os dados são fictícios e as mensagens ficam no navegador.</p>
+<a class="link" href="orbit-teste.html" target="_blank" rel="noopener">Abrir em outra aba ↗</a>
+<iframe loading="lazy" title="Simulação interativa do Orbit" src="orbit-teste.html"></iframe></section>
+<section id="proximos"><h2><span>05</span> Próximos passos.</h2>
+<p class="lead">Depois de um conflito, a pessoa sabe dizer o que chegou à Ana?</p>
+<p>Se as entrevistas confirmarem a dúvida sobre quem responde, vou alternar a ordem das versões nos testes. Vou observar quem conclui sem ajuda e quem confunde um envio bloqueado com uma mensagem entregue.</p>
+<p>Se a solução for implementada, quero comparar a proporção de conversas com respostas duplicadas em turnos equivalentes, acompanhando também o tempo até a primeira resposta e a fila sem responsável.</p></section>
+</article></div></main>
+<footer class="wrap"><a href="./#projetos">← Todos os projetos</a><a href="#top">Voltar ao topo ↑</a></footer>
+<script src="orbit.js"></script></body></html>

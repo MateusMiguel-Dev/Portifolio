@@ -1,0 +1,54 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orbit • Troca de turno</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5ef;color:#142c2a;font:16px/1.45 system-ui;margin:auto;padding:3vw;max-width:1200px}header,nav,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding-bottom:24px}b.logo{font-size:31px;letter-spacing:-2px;display:flex;align-items:center;gap:10px}.logo:before{content:"";width:30px;height:30px;border:7px double #006554;border-radius:50%;transform:skew(-20deg)}button,select,textarea{font:inherit;color:inherit;border:1px solid #bed0c6;border-radius:8px;padding:10px;background:white}button,select,summary{cursor:pointer}button{font-weight:600}button:hover{box-shadow:0 0 0 2px #92c5ae}button:disabled{opacity:.5;cursor:default}button[aria-pressed=true],.primary{background:#006554;color:white;border-color:#006554}small,label{font-size:14px}h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,44px);line-height:1.1;letter-spacing:-.05em;margin:8px 0 12px}h2{font-size:19px}main{display:grid;grid-template-columns:26% 1fr;border:1px solid #c7d6cf;background:white;border-radius:16px;overflow:hidden;margin:24px 0 16px;box-shadow:0 8px 30px #12382a09}aside{border-right:1px solid #d7e0da;padding:22px 16px}.ticket{background:#e1f4e9;padding:16px;border-radius:10px;margin:16px 0}.ticket p{margin:6px 0}.bar,form{padding:18px 24px}.status{background:#fdf0c9;color:#654300;padding:6px 12px;border-radius:25px;font-size:14px}.ok{background:#dbf6ec;color:#075345}.thread{background:#f8faf8;padding:22px;min-height:245px;border-block:1px solid #e4e9e4}.thread small{display:block;text-align:center;color:#516660}.bubble{width:fit-content;max-width:86%;padding:14px 18px;border:1px solid #d7e0da;border-radius:15px 15px 15px 2px;background:white;overflow-wrap:anywhere;margin:18px 0 6px}.mine{margin-left:auto;background:#006554;color:white;border-radius:15px 15px 2px 15px}textarea{width:100%;resize:vertical;display:block;margin:5px 0 12px}#notice:not(:empty){padding:12px;background:#fff1d4;color:#583b00;margin-bottom:12px;border-left:4px solid #ad6a00}details{margin-top:24px;border-top:1px solid #bcd1c7;padding:16px 0}summary{font-weight:700}details p{margin-top:12px;max-width:78ch}code{font-size:13px;letter-spacing:.07em;color:#006554}footer{justify-content:flex-start}#log{font:14px/1.6 monospace}button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #2960ca;outline-offset:2px}
+@media(max-width:680px){body{padding:16px}main{display:block}aside{display:none}.bar,form,.thread{padding:14px}.thread{min-height:180px}.bubble{max-width:96%}header{gap:16px}nav{gap:6px}button,select{font-size:14px}footer{align-items:start;flex-direction:column}}
+</style>
+<header><b class="logo">Orbit</b><nav aria-label="Versão do teste"><button id="a">Versão A</button><button id="b">Versão B</button><button id="reset">↻ Reiniciar</button></nav></header>
+<code>ESTUDO AUTORAL &nbsp; / &nbsp; SIMULAÇÃO</code>
+<h1>Seu turno acabou de começar.</h1><p>Ana quer retirar uma encomenda hoje. A loja fica aberta até as 18h. Atenda o pedido.</p>
+<main><aside><h2>Fila da equipe</h2><div class="ticket"><b>Ana Costa</b><p>Posso retirar meu pedido hoje?</p><small id="queue"></small></div><small>Loja Centro · WhatsApp</small></aside>
+<section><div class="bar"><div><h2>Ana Costa</h2><small id="owner"></small></div><span class="status" id="status"></span></div>
+<div class="thread" aria-live="polite"><small>Hoje · 13h54</small><p class="bubble">Oi! Posso retirar meu pedido hoje? Até que horas vocês ficam abertos?</p><small>13h56 · Lia leu a mensagem</small><small>14h00 · Lia encerrou o turno</small><p class="bubble mine" id="sent" hidden></p></div>
+<form><div id="notice" role="status"></div><label for="draft" id="label">Sua resposta</label><textarea id="draft" rows="2" placeholder="Escreva para Ana…"></textarea><footer><button class="primary" id="action"></button><button type="button" id="note" hidden>Deixar nota para a equipe</button></footer><p id="internal"></p></form>
+</section></main>
+<footer><label for="scenario">Cenário</label><select id="scenario"><option value="normal">Atendimento normal</option><option value="conflict">Outra pessoa assume</option><option value="offline">Falha antes do envio</option></select><small>Dados fictícios · Nenhuma mensagem sai desta página.</small></footer>
+<details><summary>Guia de teste e registro da sessão</summary>
+<p><b>Hipótese em avaliação.</b> Se a equipe não souber quem vai responder, duas pessoas podem atender a mesma conversa. Ainda precisamos verificar se isso acontece nas trocas de turno e com que frequência.</p>
+<p><b>Antes de testar.</b> Peça um exemplo recente de passagem de turno. Investigue como a pessoa identificou a pendência, quem deveria agir e como encontrou o combinado anterior. Se a dificuldade for localizar contexto ou distinguir leitura de resposta, reveja a hipótese antes de priorizar a atribuição.</p>
+<p><b>Comparação.</b> Em A, assumir antes de escrever pode evitar trabalho em dobro, mas alguém pode sair e deixar uma conversa presa. Em B, assumir ao enviar reduz um passo, mas duas pessoas podem escrever ao mesmo tempo. A simulação verifica a disponibilidade no momento da atribuição. No produto real, o servidor precisaria confirmar a operação.</p>
+<p><b>Sessão.</b> Alterne a versão inicial entre participantes. Leia apenas a tarefa do topo. Após o cenário normal, simule a disputa e pergunte “Quem ficou responsável? O que Ana recebeu? O que você faria agora?”. Em A a disputa ocorre ao assumir. Em B ocorre no envio. Trocar de versão ou cenário inicia uma nova tentativa.</p>
+<p><b>Critério.</b> Observe conclusão sem ajuda, identificação de quem assumiu e compreensão do que chegou à cliente. Se alguém interpretar um bloqueio como envio, revise o retorno da interface antes de avançar. A rapidez sozinha não decide a versão.</p>
+<p><b>Eventos locais</b> · Sem conteúdo das mensagens. Copie antes de fechar a página.</p><ol id="log"></ol><button id="clear">Limpar registro</button></details>
+<script>
+const el=id=>document.getElementById(id),draft=el('draft'),action=el('action'),scenario=el('scenario')
+let version,owner,done,fail,start,first
+function log(event){const row=document.createElement('li');row.textContent=version+' · '+scenario.selectedOptions[0].text+' · '+Math.round((performance.now()-start)/1000)+'s · '+event;el('log').append(row)}
+function render(msg=''){
+const blocked=owner==='Rafael',claim=version==='A'&&!owner
+el('owner').textContent=owner?'Responsável · '+owner:'Sem responsável'
+el('status').textContent=done?'Resposta enviada':'Aguarda resposta'
+el('status').classList.toggle('ok',done)
+el('queue').textContent=done?'Respondida':'Pendente'
+el('notice').textContent=msg
+draft.disabled=claim||done;draft.readOnly=blocked
+action.hidden=blocked||done
+action.textContent=claim?'Assumir conversa':fail?'Tentar novamente':owner?'Enviar':'Assumir e enviar'
+el('note').hidden=!blocked||!draft.value.trim()
+el('label').textContent=blocked?'Rascunho local':done?'Atendimento respondido':'Sua resposta'
+}
+function reset(v){version=v;owner='';done=fail=first=false;start=performance.now();draft.value='';el('sent').hidden=true;el('internal').textContent='';for(const k of ['a','b'])el(k).setAttribute('aria-pressed',String(k.toUpperCase()===v));render();log('Início')}
+el('a').onclick=()=>reset('A');el('b').onclick=()=>reset('B');el('reset').onclick=scenario.onchange=()=>reset(version)
+document.querySelector('main').addEventListener('click',e=>{if(!first){first=true;log('Primeiro clique em '+(e.target.id||e.target.tagName))}},true)
+document.querySelector('form').onsubmit=e=>{
+e.preventDefault();if(done||owner==='Rafael')return
+const claim=version==='A'&&!owner
+if(!claim&&!draft.value.trim()){render('Escreva uma resposta antes de enviar.');draft.focus();return}
+if(!owner&&scenario.value==='conflict'){owner='Rafael';log('Conflito');render('Rafael assumiu a conversa. Nenhuma resposta sua chegou à Ana.'+(draft.value?' Seu rascunho foi preservado.':''));return}
+if(claim){owner='Você';log('Assumiu');render();draft.focus();return}
+if(scenario.value==='offline'&&!fail){fail=true;log('Falha anterior ao envio');render('Conexão interrompida antes do envio. Ana não recebeu sua resposta. Seu texto continua aqui.');return}
+owner='Você';done=true;el('sent').textContent=draft.value;el('sent').hidden=false;draft.value='';render();log('Envio confirmado')
+}
+el('note').onclick=()=>{el('internal').textContent='Nota interna para Rafael · '+draft.value;draft.value='';el('note').hidden=true;log('Nota interna registrada')}
+el('clear').onclick=()=>el('log').replaceChildren()
+reset('A')
+</script></html>
