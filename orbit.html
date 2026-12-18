@@ -70,6 +70,18 @@
 <p><b>Dia 1.</b> Alinhar prazos com uma pessoa de Operações e verificar com uma de Engenharia quais eventos ficam registrados. Solicitar dados anonimizados de 90 dias, se disponíveis.</p>
 <p><b>Dias 2 e 3.</b> Ouvir oito atendentes e dois supervisores separadamente, com consentimento. Pedir que reconstruam uma passagem difícil e outra que funcionou bem, sem revelar dados de clientes.</p>
 <p><b>Dias 4 e 5.</b> Comparar os relatos com horários de leitura, atribuição e resposta por turno. Se o problema for falta de cobertura, testar primeiro uma mudança de escala.</p></details>
+<h3>O que pode passar despercebido na fila?</h3>
+<p>Analisei três relatos públicos sobre redistribuição e leitura de mensagens. Eles descrevem situações específicas de outras equipes. Não sabemos com que frequência elas ocorrem no público do Orbit.</p>
+<div class="refs">
+<h4>Uma pendência escondida em um contador</h4>
+<p>Na <a href="https://community.intercom.com/helpdesk-9/how-can-we-better-deal-with-reassigned-conversations-on-round-robin-734">comunidade do Intercom</a>, uma equipe contou que precisava vigiar o contador da caixa coletiva quando uma conversa voltava para a fila. Uma saída sugerida foi definir quem revisa a caixa periodicamente.</p>
+<h4>Um sinal de leitura ambíguo</h4>
+<p>Um <a href="https://github.com/chatwoot/chatwoot/issues/14445">relato sobre o Chatwoot 4.12.0</a> descreve conversas que voltavam a aparecer como não lidas após uma ação interna, mesmo quando o cliente já tinha recebido uma resposta.</p>
+<h4>Uma equipe com funções alternadas</h4>
+<p>Em <a href="https://community.intercom.com/ideas/auto-assign-based-on-shifts-13901">outro relato no Intercom</a>, a equipe alternava entre o atendimento e outras tarefas. Para usar a distribuição automática, cada pessoa precisava atualizar a própria disponibilidade várias vezes ao dia.</p>
+</div>
+<p class="lead">Na primeira versão, eu já entregava a conversa aberta. Isso escondia uma decisão anterior. Qual conversa abrir?</p>
+<p>Criei uma fila com quatro situações. Ela mostra separadamente quem deve agir e quem assumiu o atendimento. A disponibilidade dos colegas ainda é simulada. Antes de automatizar a distribuição, quero entender como a equipe sinaliza o fim do turno.</p>
 <h3>O que seis ferramentas fazem</h3>
 <p>Comparei as regras descritas nas centrais de ajuda. Elas apontam três momentos em que o sistema pode intervir.</p>
 <div class="refs">
@@ -85,11 +97,16 @@
 <div class="pair"><div><div class="sample"><i>Conversa sem responsável</i><em>Assumir conversa</em></div><h3>A · Antes de escrever</h3><p>Explicita quem vai agir mais cedo. Se o atendente sair sem responder, a equipe precisa recuperar a conversa.</p></div>
 <div><div class="sample"><i>Pode retirar até as 18h.</i><em>Assumir e enviar</em></div><h3>B · Ao enviar</h3><p>Elimina um clique, mas duas pessoas podem escrever ao mesmo tempo. Em caso de conflito, preservo o rascunho para uma nota interna.</p></div></div>
 <details><summary>Como tratar ações simultâneas?</summary><p>O protótipo simula a disputa. Em produção, o servidor precisaria confirmar a atribuição antes de liberar a resposta. Se a conexão cair depois do envio, seria preciso consultar o estado da mensagem antes de tentar de novo.</p></details></section>
-<section id="prototipo"><h2><span>04</span> Protótipo.</h2><p>Teste as versões A e B com a mesma pergunta da Ana. Selecione “Outra pessoa assume” para simular a disputa. Os dados são fictícios e as mensagens ficam no navegador.</p>
+<section id="prototipo"><h2><span>04</span> Protótipo.</h2><h3>1. Escolher uma conversa</h3>
+<p>Abra a fila e escolha quem precisa de atendimento. O registro local mostra a ordem das escolhas. Para testar com outra pessoa, envie o link da fila antes de mostrar este case.</p>
+<a class="btn" style="background:white;color:#002fa7" href="orbit-fila.html" target="_blank" rel="noopener">Testar a fila ↗</a>
+<h3>2. Responder à cliente</h3>
+<p>Teste as versões A e B com a mesma pergunta da Ana. Selecione “Outra pessoa assume” para simular a disputa. Os dados são fictícios e as mensagens ficam no navegador.</p>
 <a class="link" href="orbit-teste.html" target="_blank" rel="noopener">Abrir em outra aba ↗</a>
 <iframe loading="lazy" title="Simulação interativa do Orbit" src="orbit-teste.html"></iframe></section>
 <section id="proximos"><h2><span>05</span> Próximos passos.</h2>
 <p class="lead">Depois de um conflito, a pessoa sabe dizer o que chegou à Ana?</p>
+<p>Na tarefa da fila, vou registrar a primeira escolha sem ajuda e perguntar que informação orientou a decisão. Como a tela explica cada escolha, as próximas tentativas servirão para observar a recuperação após um erro.</p>
 <p>Se as entrevistas confirmarem a dúvida sobre quem responde, vou alternar a ordem das versões nos testes. Vou observar quem conclui sem ajuda e quem confunde um envio bloqueado com uma mensagem entregue.</p>
 <p>Se a solução for implementada, quero comparar a proporção de conversas com respostas duplicadas em turnos equivalentes, acompanhando também o tempo até a primeira resposta e a fila sem responsável.</p></section>
 </article></div></main>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit • Fila da equipe</title>
+<style>
+@font-face{font-family:Inter;src:url(assets/inter.woff2)}
+*{box-sizing:border-box}body{background:#f3f5ef;color:#142c2a;font:16px/1.5 Inter,Arial,sans-serif;margin:0;padding:clamp(16px,4vw,64px)}
+main{max-width:1040px;margin:auto}header,.row,.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:29px;letter-spacing:-2px;display:flex;align-items:center;gap:10px}.logo:before{content:"";width:27px;height:27px;border:7px double #006554;border-radius:50%;transform:skew(-20deg)}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,45px);line-height:1.12;letter-spacing:-.055em;margin:32px 0 12px}h2{font-size:20px;letter-spacing:-.04em}
+small,time{font-size:13px;color:#445e58}button,a{color:inherit;font:inherit;cursor:pointer}
+button,.primary{padding:11px 16px;border-radius:8px;border:1px solid #aec5bb;background:white;font-weight:600;font-size:14px}
+[hidden]{display:none!important}.primary{background:#006554;color:white;text-decoration:none;display:inline-block}button:focus-visible,a:focus-visible{outline:3px solid #2655de;outline-offset:-3px}
+section{border:1px solid #cbd9d3;border-radius:16px;background:white;overflow:hidden;margin:26px 0 18px}
+.head{background:#e1f0e7;padding:18px 22px}.ticket{width:100%;border:0;border-top:1px solid #dae3df;border-radius:0;text-align:left;display:grid;grid-template-columns:42px 1fr 170px 150px;gap:15px;align-items:center;padding:21px;font-weight:400;font-size:15px}
+.ticket:hover{background:#f2faf6}.avatar{display:grid;place-items:center;background:#e0ebdd;border-radius:50%;width:42px;height:42px;font-weight:bold}
+.ticket b,.ticket small{display:block}.ticket b{font-size:17px}.ticket time{margin-left:10px;font-weight:400}
+.tag{display:inline-block;font-size:13px;padding:6px 10px;background:#edf1f0;color:#28433c;border-radius:8px;justify-self:start;font-weight:600}
+.wait{background:#fff0c8;color:#684300}.reply{background:#e1f4e9;color:#075345}
+#result{padding:24px;outline:none}#result p{margin:12px 0 20px;max-width:65ch}#result .row{justify-content:flex-start}
+@media(max-width:790px){.ticket{grid-template-columns:1fr 1fr;gap:10px;padding:16px}.avatar{display:none}.copy{grid-column:1/-1}.head{padding:16px}.ticket small{font-size:12px}.tag{font-size:12px}.ticket b{display:flex;justify-content:space-between}}
+</style></head>
+<body><main>
+<header><b class="logo">Orbit</b><button id="reset">↻ Reiniciar</button></header>
+<h1>Quem precisa de você agora?</h1>
+<p>Seu turno começou às 14h. Escolha a conversa em que o cliente espera uma resposta e ninguém da equipe está cuidando do pedido.</p>
+<section><div class="head"><h2>Fila da equipe · 4</h2><small>Loja Centro · WhatsApp</small></div>
+<div id="tickets">
+<button class="ticket" data-id="bruno"><span class="avatar">B</span><span class="copy"><b>Bruno Lima <time>13h59</time></b>Consegue confirmar o endereço?</span><span class="tag wait">Aguarda resposta</span><small>Com Júlia · Online</small></button>
+<button class="ticket" data-id="carla"><span class="avatar">C</span><span class="copy"><b>Carla Reis <time>13h58</time></b>Equipe · Pode enviar o número do pedido?</span><span class="tag">Aguarda cliente</span><small>Sem responsável</small></button>
+<button class="ticket" data-id="ana"><span class="avatar">A</span><span class="copy"><b>Ana Costa <time>13h54</time></b>Posso retirar meu pedido hoje?<small>Lia leu às 13h56 · Turno encerrado</small></span><span class="tag wait">Aguarda resposta</span><small>Sem responsável</small></button>
+<button class="ticket" data-id="diego"><span class="avatar">D</span><span class="copy"><b>Diego Alves <time>13h48</time></b>Equipe · O estorno foi confirmado.</span><span class="tag reply">Resolvida</span><small>Sem responsável</small></button>
+</div>
+<div id="result" tabindex="-1" hidden><h2 id="title"></h2><p id="explain"></p><div class="row"><button id="back">← Voltar à fila</button><a class="primary" href="orbit-teste.html" id="open">Atender Ana →</a></div></div>
+</section>
+<div class="row"><small>Simulação com dados fictícios · Nenhuma resposta é enviada.</small><a href="orbit.html#prototipo">Voltar ao case</a></div>
+<details><summary>Registro local da tentativa</summary><p id="record">Nenhuma conversa selecionada.</p></details>
+</main>
+<script>
+const get=id=>document.getElementById(id)
+const reasons={
+bruno:'Bruno aguarda uma resposta, mas Júlia já está cuidando da conversa. Qual pedido ainda está sem cobertura?',
+carla:'A equipe já pediu o número do pedido. A próxima ação é da cliente, mesmo que a conversa esteja sem responsável.',
+ana:'Lia leu a mensagem, mas encerrou o turno sem responder. Ana ainda precisa confirmar a retirada e ninguém assumiu a conversa.',
+diego:'A equipe confirmou o estorno e encerrou o atendimento. A ausência de um responsável, sozinha, não indica uma pendência.'
+}
+let last,attempts=[]
+for(const item of document.querySelectorAll('.ticket')) item.onclick=()=>{
+  last=item
+  const id=item.dataset.id
+  attempts.push(item.querySelector('b').firstChild.textContent.trim())
+  get('record').textContent='Seleções em ordem • '+attempts.join(' → ')
+  get('title').textContent=id==='ana'?'Ana ainda espera uma resposta.':attempts.at(-1)
+  get('explain').textContent=reasons[id]
+  get('open').hidden=id!=='ana'
+  get('tickets').hidden=true
+  get('result').hidden=false
+  get('result').focus()
+}
+function show(){get('result').hidden=true;get('tickets').hidden=false;last?.focus()}
+get('back').onclick=show
+get('reset').onclick=()=>{attempts=[];last=null;get('record').textContent='Nenhuma conversa selecionada.';show()}
+</script></body></html>
