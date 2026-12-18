@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orbit • Mateus Miguel</title>
 <meta name="description" content="Orbit é um estudo de UX/UI sobre como identificar pendências e evitar respostas duplicadas na troca de turno.">
-<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="swiss.css?v=klein3"><link rel="stylesheet" href="orbit.css?v=2">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="swiss.css?v=klein3"><link rel="stylesheet" href="orbit.css?v=3">
 </head><body id="top">
 <header>
   <div class="wrap">
@@ -50,7 +50,7 @@
 <div class="actions"><a class="btn" href="#telas">Ver telas ↓</a></div></div>
 <img src="assets/orbit.webp" width="1536" height="1024" alt="Conceito do Orbit no notebook e no celular" fetchpriority="high">
 </div>
-<dl><div><dt>Papel</dt><dd>UX/UI Designer</dd></div><div><dt>Projeto</dt><dd>Estudo autoral</dd></div><div><dt>Fase</dt><dd>Exploração</dd></div></dl>
+<dl><div><dt>Papel</dt><dd>UX/UI Designer</dd></div><div><dt>Projeto</dt><dd>Estudo autoral</dd></div><div><dt>Fase</dt><dd>Alta fidelidade</dd></div></dl>
 
 <section id="contexto" class="split">
 <h2><span>01</span> O problema.</h2>
@@ -79,13 +79,43 @@
 </details></div></section>
 <section id="telas">
 <h2><span>03</span> Telas do Orbit.</h2>
-<p>Versão em estudo · Dados fictícios</p>
-<figure><picture><source media="(max-width: 740px)" srcset="assets/orbit-fila-mobile.webp" width="792" height="1134">
-<img src="assets/orbit-fila.webp" width="2080" height="904" alt="Fila com quatro conversas. Ana espera uma resposta e está sem responsável. Bruno já está com Júlia."></picture>
-<figcaption>Fila da equipe</figcaption></figure>
-<div class="duo">
-<figure><img src="assets/orbit-resposta.webp" width="796" height="904" alt="Atendente assume a conversa e prepara uma resposta sobre o horário de retirada."><figcaption>Conversa assumida antes da escrita</figcaption></figure>
-<figure><img src="assets/orbit-conflito.webp" width="796" height="1070" alt="Aviso de que Rafael assumiu a conversa. O texto não foi enviado e pode virar uma nota interna."><figcaption>Conflito de envio e rascunho preservado</figcaption></figure>
-</div></section>
+<p>Estudo com dados fictícios. Selecione uma tela para ampliar.</p>
+<div class="gallery desktops" role="region" aria-label="Desktop">
+<div class="gallery-bar"><h3>Desktop</h3>
+<div class="controls" hidden><span aria-live="polite" aria-atomic="true"></span>
+<button aria-label="Anterior em Desktop" aria-controls="screens-0">←</button>
+<button aria-label="Próxima em Desktop" aria-controls="screens-0">→</button></div></div>
+<div class="strip" id="screens-0">
+<figure><a href="assets/orbit/desktop-1.webp" target="_blank" rel="noopener" aria-label="Ampliar triagem em nova aba"><img src="assets/orbit/desktop-1.webp" width="2880" height="1840" alt="Lia leu a pergunta e encerrou o turno. Rafael pode assumir a conversa." loading="lazy"></a>
+<figcaption><strong>01 / Triagem</strong>Lia leu a pergunta e encerrou o turno. Rafael pode assumir a conversa.</figcaption></figure>
+<figure><a href="assets/orbit/desktop-2.webp" target="_blank" rel="noopener" aria-label="Ampliar resposta em nova aba"><img src="assets/orbit/desktop-2.webp" width="2880" height="1840" alt="Rafael assume o atendimento e prepara uma resposta sobre a retirada do pedido." loading="lazy"></a>
+<figcaption><strong>02 / Resposta</strong>Rafael assume o atendimento e prepara uma resposta sobre a retirada do pedido.</figcaption></figure>
+<figure><a href="assets/orbit/desktop-3.webp" target="_blank" rel="noopener" aria-label="Ampliar conflito em nova aba"><img src="assets/orbit/desktop-3.webp" width="2880" height="1840" alt="Júlia assumiu a conversa. Rafael pode salvar o rascunho como nota interna." loading="lazy"></a>
+<figcaption><strong>03 / Conflito</strong>Júlia assumiu a conversa. Rafael pode salvar o rascunho como nota interna.</figcaption></figure>
+<figure><a href="assets/orbit/desktop-4.webp" target="_blank" rel="noopener" aria-label="Ampliar sem conexão em nova aba"><img src="assets/orbit/desktop-4.webp" width="2880" height="1840" alt="A mensagem não saiu. O texto fica disponível para uma nova tentativa." loading="lazy"></a>
+<figcaption><strong>04 / Sem conexão</strong>A mensagem não saiu. O texto fica disponível para uma nova tentativa.</figcaption></figure>
+<figure><a href="assets/orbit/desktop-5.webp" target="_blank" rel="noopener" aria-label="Ampliar confirmação em nova aba"><img src="assets/orbit/desktop-5.webp" width="2880" height="1840" alt="A resposta foi enviada. Rafael pode continuar ou resolver a conversa." loading="lazy"></a>
+<figcaption><strong>05 / Confirmação</strong>A resposta foi enviada. Rafael pode continuar ou resolver a conversa.</figcaption></figure>
+</div></div>
+<div class="gallery phones" role="region" aria-label="Celular">
+<div class="gallery-bar"><h3>Celular</h3>
+<div class="controls" hidden><span aria-live="polite" aria-atomic="true"></span>
+<button aria-label="Anterior em Celular" aria-controls="screens-1">←</button>
+<button aria-label="Próxima em Celular" aria-controls="screens-1">→</button></div></div>
+<div class="strip" id="screens-1">
+<figure><a href="assets/orbit/celular-1.webp" target="_blank" rel="noopener" aria-label="Ampliar fila em nova aba"><img src="assets/orbit/celular-1.webp" width="780" height="1688" alt="Ana aguarda uma resposta. A conversa ainda está sem responsável." loading="lazy"></a>
+<figcaption><strong>01 / Fila</strong>Ana aguarda uma resposta. A conversa ainda está sem responsável.</figcaption></figure>
+<figure><a href="assets/orbit/celular-2.webp" target="_blank" rel="noopener" aria-label="Ampliar triagem em nova aba"><img src="assets/orbit/celular-2.webp" width="780" height="1688" alt="Lia leu a pergunta e encerrou o turno. Rafael pode assumir a conversa." loading="lazy"></a>
+<figcaption><strong>02 / Triagem</strong>Lia leu a pergunta e encerrou o turno. Rafael pode assumir a conversa.</figcaption></figure>
+<figure><a href="assets/orbit/celular-3.webp" target="_blank" rel="noopener" aria-label="Ampliar resposta em nova aba"><img src="assets/orbit/celular-3.webp" width="780" height="1688" alt="Rafael assume o atendimento e prepara uma resposta sobre a retirada do pedido." loading="lazy"></a>
+<figcaption><strong>03 / Resposta</strong>Rafael assume o atendimento e prepara uma resposta sobre a retirada do pedido.</figcaption></figure>
+<figure><a href="assets/orbit/celular-4.webp" target="_blank" rel="noopener" aria-label="Ampliar conflito em nova aba"><img src="assets/orbit/celular-4.webp" width="780" height="1688" alt="Júlia assumiu a conversa. Rafael pode salvar o rascunho como nota interna." loading="lazy"></a>
+<figcaption><strong>04 / Conflito</strong>Júlia assumiu a conversa. Rafael pode salvar o rascunho como nota interna.</figcaption></figure>
+<figure><a href="assets/orbit/celular-5.webp" target="_blank" rel="noopener" aria-label="Ampliar sem conexão em nova aba"><img src="assets/orbit/celular-5.webp" width="780" height="1688" alt="A mensagem não saiu. O texto fica disponível para uma nova tentativa." loading="lazy"></a>
+<figcaption><strong>05 / Sem conexão</strong>A mensagem não saiu. O texto fica disponível para uma nova tentativa.</figcaption></figure>
+<figure><a href="assets/orbit/celular-6.webp" target="_blank" rel="noopener" aria-label="Ampliar confirmação em nova aba"><img src="assets/orbit/celular-6.webp" width="780" height="1688" alt="A resposta foi enviada. Rafael pode continuar ou resolver a conversa." loading="lazy"></a>
+<figcaption><strong>06 / Confirmação</strong>A resposta foi enviada. Rafael pode continuar ou resolver a conversa.</figcaption></figure>
+</div></div>
+</section>
 </main><footer class="wrap"><a href="./#projetos">← Todos os projetos</a><a href="#top">Voltar ao topo ↑</a></footer>
-<script src="orbit.js?v=2"></script></body></html>
+<script src="orbit.js?v=3"></script></body></html>
