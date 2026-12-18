@@ -4,7 +4,7 @@
 <title>Orbit • Mateus Miguel</title>
 <meta name="description" content="Orbit é um estudo de UX/UI sobre como identificar pendências e evitar respostas duplicadas na troca de turno.">
 <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="swiss.css?v=klein5"><link rel="stylesheet" href="orbit.css?v=3">
-</head><body id="top">
+<link rel="stylesheet" href="product.css"></head><body id="top">
 <header>
   <div class="wrap">
     <a href="./#inicio" class="brand"><img width="46" height="40" src="assets/mark.svg" alt="Mateus Miguel"></a>
@@ -46,8 +46,8 @@
 <div><a class="back" href="./#projetos">← Todos os projetos</a>
 <h1>ORBIT<span>.</span></h1>
 <h2>Quem responde na troca de turno?</h2>
-<p>Um estudo sobre atendimento compartilhado.</p>
-<div class="actions"><a class="btn" href="#telas">Ver telas ↓</a></div></div>
+<p>Fila compartilhada para equipes de atendimento em turnos.</p>
+<div class="actions"><a class="btn" href="#telas">Ver telas ↓</a><a class="kit-link" href="#sistema">Testar componentes</a></div></div>
 <svg class="orbit-devices" viewBox="0 0 1536 1024" role="img" aria-label="Orbit no notebook e no celular. Rafael prepara uma resposta para Ana sobre a retirada do pedido.">
   <defs>
     <linearGradient id="orbit-metal"><stop stop-color="#747678"/><stop offset=".015" stop-color="#fafafa"/><stop offset=".09" stop-color="#adafb3"/><stop offset=".5" stop-color="#eee"/><stop offset=".93" stop-color="#a8aaad"/><stop offset=".99" stop-color="#eee"/><stop offset="1" stop-color="#555"/></linearGradient>
@@ -86,15 +86,15 @@
   <rect x="1228" y="874" width="99" height="3" rx="1.5" fill="#101113"/>
 </svg>
 </div>
-<dl><div><dt>Papel</dt><dd>UX/UI Designer</dd></div><div><dt>Projeto</dt><dd>Estudo autoral</dd></div><div><dt>Fase</dt><dd>Alta fidelidade</dd></div></dl>
+<dl><div><dt>Papel</dt><dd>UX/UI Designer</dd></div><div><dt>Projeto</dt><dd>Projeto autoral</dd></div><div><dt>Fase</dt><dd>Alta fidelidade</dd></div></dl>
 
 <section id="contexto" class="split">
-<h2><span>01</span> O problema.</h2>
-<div><p class="lead">Lia leu a pergunta de Ana sobre a retirada de um pedido. O turno acabou antes que ela respondesse.</p>
-<p>Ao assumir a fila, como Rafael descobre que Ana ainda espera uma resposta e se alguém já está cuidando do pedido?</p></div>
+<h2><span>01</span> A demanda.</h2>
+<div><p class="lead">Manter pedidos de clientes visíveis na troca de turno e evitar que dois atendentes respondam ao mesmo tempo.</p>
+<p>No cenário que desenhei, Lia abre a pergunta de Ana sobre a retirada de um pedido e encerra o turno sem responder. Ao assumir a fila, como Rafael descobre que Ana ainda espera uma resposta e se alguém já está cuidando do pedido?</p></div>
 </section>
 <section id="pesquisa" class="split">
-<h2><span>02</span> Pontos de estudo.</h2>
+<h2><span>02</span> Decisões de produto.</h2>
 <div><p>Relatos públicos e a análise de seis ferramentas de atendimento orientaram três decisões de design. Elas ainda precisam ser testadas com atendentes.</p>
 <ul>
 <li><h3>O que ainda está pendente?</h3>Separei a leitura da mensagem do status da conversa. “Aguarda resposta” continua visível mesmo depois que alguém abre o chat.</li>
@@ -113,9 +113,10 @@
 <a href="https://docs.helpscout.com/article/99-prevent-duplicate-replies-with-collision-detection">Help Scout</a>
 <a href="https://support.freshdesk.com/support/solutions/articles/218076-how-to-prevent-reply-clashes">Freshdesk</a></div>
 </details></div></section>
+<section id="sistema" class="kit orbit"><h2><span>03</span> Design system.</h2><div class="kit-grid"><div class="kit-copy"><h3>Uma fila, dois sinais</h3><p>Alterne os cenários de atendimento. Repare que o nome de quem assumiu muda sem tirar a pergunta da fila de pendências.</p><p>Separei responsável e situação da mensagem. Em caso de conflito, a nota interna protege o trabalho já escrito. Se a conexão cair, o mesmo rascunho fica disponível para reenvio.</p><div class="chips"><code style="--color:#006554">#006554</code><code style="--color:#BDFFD7">#BDFFD7</code><code style="--color:#142C2A">#142C2A</code></div></div><div class="sample" id="orbit"><div><strong>Ana Costa · #2184</strong>Posso retirar meu pedido hoje?<fieldset><legend>Cenário da conversa</legend><div class="opts"><label><input type="radio" name="status" value="0" ><span>Leitura</span></label><label><input type="radio" name="status" value="1" checked><span>Assumir</span></label><label><input type="radio" name="status" value="2" ><span>Conflito</span></label><label><input type="radio" name="status" value="3" ><span>Sem conexão</span></label></div></fieldset><output aria-live="polite" aria-atomic="true"></output><noscript>Ative o JavaScript para simular as mudanças.</noscript></div></div></div><div class="outcome"><h3>Como saber se a fila melhorou?</h3><p>Eu compararia respostas duplicadas e tempo até a primeira resposta nas trocas de turno. Reduzir duplicações às custas de uma fila parada seria um mau resultado. Por isso, também observaria conversas assumidas que seguem sem resposta.</p></div></section>
 <section id="telas">
-<h2><span>03</span> Telas do Orbit.</h2>
-<p>Estudo com dados fictícios. Selecione uma tela para ampliar.</p>
+<h2><span>04</span> Telas do Orbit.</h2>
+<p>Fluxo com dados fictícios. Selecione uma tela para ampliar.</p>
 <div class="gallery desktops" role="region" aria-label="Desktop">
 <div class="gallery-bar"><h3>Desktop</h3>
 <div class="controls" hidden><span aria-live="polite" aria-atomic="true"></span>
@@ -154,4 +155,4 @@
 </div></div>
 </section>
 </main><footer class="wrap"><a href="./#projetos">← Todos os projetos</a><a href="#top">Voltar ao topo ↑</a></footer>
-<script src="orbit.js?v=3"></script></body></html>
+<script src="orbit.js?v=3"></script><script src="product.js"></script></body></html>
