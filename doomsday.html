@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vingadores Doomsday — Mateus Miguel</title>
+<meta name="description" content="Design responsivo para um site de cinema. Veja o trailer, a galeria e os pôsteres no desktop e no celular. Projeto conceitual independente de Mateus Miguel.">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="swiss.css?v=klein5">
+<script>try{if(localStorage.getItem('portfolio-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<style>
+main{width:88%;max-width:1500px;margin:auto;padding-bottom:70px}
+.top,.line,.credits{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--rule);padding:22px 0}
+.top a,.line a,.credits a{font-weight:650;text-decoration:underline;text-underline-offset:5px}
+.top img{width:44px;display:block}
+.title{display:grid;grid-template-columns:1.7fr 1fr;align-items:end;gap:4%;margin:56px 0 36px}
+.title h1{font:900 min(7.25vw,123px)/.94 'Archivo Black';letter-spacing:-.078em;text-transform:uppercase;margin:16px 0 0}
+.title span,.small{color:var(--accent)}.small{font:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.title p,.copytext{font-size:clamp(17px,1.45vw,23px);line-height:1.45;max-width:55ch;margin:0}
+.film{position:relative;aspect-ratio:16/9;background:#03110c}
+video{display:block;width:100%;height:100%}
+#play{position:absolute;bottom:6%;left:4%;background:var(--paper);color:#101010;display:flex;gap:14px;align-items:center;padding:15px 22px;border:0;font-weight:700}
+#play:hover{background:#002fa7;color:white}#play[hidden]{display:none}
+.line{align-items:baseline;margin:60px 0 20px}.line h2{font:900 clamp(31px,4.8vw,80px)/1 'Archivo Black';letter-spacing:-.07em;margin:0}
+.pair{display:grid;grid-template-columns:2.15fr 1fr;gap:4%;margin-top:32px}.pair img{width:100%;height:auto;display:block;margin-top:14px}.pair a{text-decoration:underline;text-underline-offset:4px;align-self:start}.credits{border-top:1px solid var(--rule);margin-top:48px;font-size:15px}
+@media(max-width:800px){.title,.pair{display:block}.title{margin:34px 0 24px}.title h1{font-size:12.4vw;margin-bottom:22px}.pair a{display:block;margin-bottom:32px}.pair img{max-width:100%}.credits,.line{flex-direction:column;align-items:start}.small{font-size:11px}#play{font-size:14px;padding:12px 16px}.top{font-size:15px}}
+</style></head><body><main>
+<div class="top"><a href="./" aria-label="Mateus Miguel"><img src="assets/mark.svg" alt=""></a><a href="./#projetos">← Voltar aos projetos</a></div>
+<div class="title"><div><div class="small">Projeto conceitual independente / UI Design</div><h1>Vingadores<br><span>Doomsday</span></h1></div><p>Como apresentar um filme sem entregar a história? Deixei o Doutor Destino abrir a página e organizei o restante como um convite para assistir ao trailer e explorar o elenco.</p></div>
+<div class="film"><video playsinline preload="none" poster="assets/doomsday/preview.jpg" aria-label="Demonstração do site no notebook e no celular, com trilha instrumental e sem narração"></video><button id="play"><span aria-hidden="true">▶</span> Ver projeto · 0:42</button></div>
+<div class="line"><h2>Da tela larga ao toque</h2><span class="small">01 / Layout responsivo</span></div>
+<p class="copytext">No desktop, o título divide a cena com o personagem. No celular, coloquei o título sobre a capa do vilão para manter o botão do trailer em destaque. Na galeria, as bordas dos pôsteres vizinhos indicam que há mais duplas para descobrir.</p>
+<div class="pair"><a href="assets/doomsday/desktop.webp">Ampliar desktop ↗<img loading="lazy" src="assets/doomsday/desktop.webp" alt="Site completo no desktop com sinopse, trailer, galeria e pôsteres dos heróis."></a><a href="assets/doomsday/mobile.webp">Ampliar mobile ↗<img loading="lazy" src="assets/doomsday/mobile.webp" alt="Versão para celular com menu compacto, trailer e pôster central de Loki e Mística."></a></div>
+<div class="credits"><p>Design de Mateus Miguel. Conceito independente, sem vínculo com a Marvel Studios.<br>Personagens, imagens e trailer pertencem aos respectivos titulares.</p><a href="./#projetos">Ver outros projetos ↗</a></div>
+</main>
+<script>
+const btn=document.querySelector('#play'),v=document.querySelector('video');
+btn.onclick=async()=>{
+ btn.disabled=true;btn.textContent='Carregando…';
+ try{
+ const chunks=await Promise.all([0,1,2,3].map(async i=>{
+ const r=await fetch('assets/doomsday/film-'+i+'.bin');
+ if(!r.ok)throw Error();return r.arrayBuffer()}));
+ const movie=new Blob(chunks,{type:'video/mp4'});
+ if(movie.size!==19114508)throw Error();
+ v.src=URL.createObjectURL(movie);v.controls=true;btn.hidden=true;v.focus();await v.play().catch(()=>{});
+ }catch{btn.textContent='Tentar novamente';btn.disabled=false}
+}
+</script></body></html>

@@ -15,7 +15,7 @@
 <link rel="preload" href="assets/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="swiss.css?v=press7">
 
-</head>
+<style>.cinema{grid-column:1/-1}.cinema .project-thumb{aspect-ratio:16/9;background:#001709}@media(min-width:901px){#projetos:not(.listing) .project-grid .cinema{display:grid;grid-template-columns:58% 1fr;gap:4%;align-items:center}.cinema .project-body{margin:0}}</style></head>
 <body>
 
 <header>
@@ -89,6 +89,10 @@
     </div>
 
     <div class="project-grid">
+<a class="project-card cinema" href="doomsday.html">
+<div class="project-thumb"><img src="assets/doomsday/preview.jpg" alt="" width="1920" height="1080" loading="lazy"></div>
+<div class="project-body"><div class="project-index">01</div><div class="project-title-row"><h3>Vingadores<br>Doomsday</h3><span aria-hidden="true">↗</span></div>
+<p>Site de cinema para explorar o trailer, as cenas e os pôsteres de Vingadores no computador e no celular.</p><div class="tag-row"><span class="tag">Projeto conceitual</span><span class="tag">Entretenimento</span></div></div></a>
       <a class="project-card" href="orbit.html">
         <div class="project-thumb" style="background:#f8f6ed"><svg class="orbit-devices" viewBox="0 0 1536 1024" role="img" aria-label="Orbit no notebook e no celular. Rafael prepara uma resposta para Ana sobre a retirada do pedido.">
   <defs>
@@ -128,7 +132,7 @@
   <rect x="1228" y="874" width="99" height="3" rx="1.5" fill="#101113"/>
 </svg></div>
         <div class="project-body">
-          <div class="project-index">01</div>
+          <div class="project-index">02</div>
           <div class="project-title-row"><h3>Orbit</h3><span aria-hidden="true">→</span></div>
           <p>Fila de atendimento que mantém perguntas pendentes e protege rascunhos na troca de turno.</p>
           <div class="tag-row"><span class="tag">Projeto autoral</span><span class="tag">Atendimento</span></div>
@@ -173,7 +177,7 @@
 
 </svg></div>
         <div class="project-body">
-          <div class="project-index">02</div>
+          <div class="project-index">03</div>
           <div class="project-title-row"><h3>VÉRIA</h3><span aria-hidden="true">→</span></div>
           <p>Loja de moda feminina com campanha de coleção, guia de medidas e cálculo de entrega.</p>
           <div class="tag-row"><span class="tag">Projeto autoral</span><span class="tag">E-commerce</span></div>
@@ -793,7 +797,9 @@
       "E-commerce"]
   ]
 }
-  const aboutTranslations = {
+  projectTranslations.pt.unshift(["Site de cinema para explorar o trailer, as cenas e os pôsteres de Vingadores no computador e no celular.","Projeto conceitual","Entretenimento"]);
+projectTranslations.en.unshift(["A responsive film site for watching the trailer and browsing stills and posters. Project in Portuguese.","Concept project","Entertainment"]);
+const aboutTranslations = {
   "pt": [
     "Sou UX/UI designer. Gosto de descobrir onde uma tarefa trava e desenhar caminhos mais simples para quem está do outro lado da tela.",
     "No Orbit, explorei como uma equipe pode dividir atendimentos sem perder uma mensagem. Na VÉRIA, trabalhei a escolha de tamanho e a comparação de preços em uma loja de moda.",
