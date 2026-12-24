@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numa — Mateus Miguel</title>
+<meta name="description" content="Um celular antigo vira um display de mesa e assistente de voz. Você escolhe, no PC, o que ele pode fazer.">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="swiss.css?v=press7">
+<script>try{if(localStorage.getItem('portfolio-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<style>
+main{width:88%;max-width:1500px;margin:auto;padding-bottom:70px}
+.top,.line,.credits{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--rule);padding:22px 0}
+.top a,.line a,.credits a{font-weight:650;text-decoration:underline;text-underline-offset:5px}
+.top img{width:44px;display:block}
+.title{display:grid;grid-template-columns:1.7fr 1fr;align-items:end;gap:4%;margin:56px 0 36px}
+.title h1{font:900 min(7.25vw,123px)/.94 'Archivo Black';letter-spacing:-.078em;text-transform:uppercase;margin:16px 0 0}
+.title span,.small{color:var(--accent)}.small{font:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.title p,.copytext{font-size:clamp(17px,1.45vw,23px);line-height:1.45;max-width:55ch;margin:0}
+.film{position:relative;aspect-ratio:16/9;background:#03110c}
+video{display:block;width:100%;height:100%}
+#play{position:absolute;bottom:6%;left:4%;background:var(--paper);color:#101010;display:flex;gap:14px;align-items:center;padding:15px 22px;border:0;font-weight:700}
+#play:hover{background:#002fa7;color:white}#play[hidden]{display:none}
+.line{align-items:baseline;margin:60px 0 20px}.line h2{font:900 clamp(31px,4.8vw,80px)/1 'Archivo Black';letter-spacing:-.07em;margin:0}
+.pair{display:grid;grid-template-columns:2.15fr 1fr;gap:4%;margin-top:32px}.pair img{width:100%;height:auto;display:block;margin-top:14px}.pair a{text-decoration:underline;text-underline-offset:4px;align-self:start}.credits{border-top:1px solid var(--rule);margin-top:48px;font-size:15px}
+@media(max-width:800px){.title,.pair{display:block}.title{margin:34px 0 24px}.title h1{font-size:12.4vw;margin-bottom:22px}.pair a{display:block;margin-bottom:32px}.pair img{max-width:100%}.credits,.line{flex-direction:column;align-items:start}.small{font-size:11px}#play{font-size:14px;padding:12px 16px}.top{font-size:15px}}
+.film{background:#181715} .title{grid-template-columns:1fr 1fr}.title h1{font-size:clamp(64px,10vw,156px)}
+.story,.screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 3vw}.story h3{font-size:clamp(23px,2.2vw,36px);letter-spacing:-.05em;margin:0 0 14px}.story p,figcaption,details{line-height:1.55;font-size:clamp(16px,1.25vw,21px);margin:0;max-width:60ch}
+figure{margin:0}figure a{display:block;background:#ede7de;cursor:zoom-in}figure img{display:block;width:100%;height:auto}figcaption{margin-top:14px}figcaption strong{display:block}details{max-width:none;padding:18px 0;border-bottom:1px solid var(--rule)}summary{cursor:pointer;font-weight:650}details p{max-width:78ch}.line h2{max-width:18ch}.line{align-items:baseline}.top a,.credits a{min-height:44px;display:flex;align-items:center}a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+@media(max-width:800px){.screens,.story{grid-template-columns:1fr;gap:26px}.line{margin-top:40px;gap:8px}.title h1{font-size:17vw}.top img{width:36px}}
+</style></head><body><main>
+<div class="top"><a href="./" aria-label="Mateus Miguel"><img src="assets/mark.svg" alt=""></a><a href="./#projetos">← Voltar aos projetos</a></div>
+<div class="title"><div><div class="small">Projeto conceitual / UX e UI</div><h1>Numa<span>.</span></h1></div><p>O que fazer com um celular que ficou na gaveta? Desenhei um display de mesa que exibe informações, recebe pedidos por voz e permite definir quais ações exigem autorização no PC.</p></div>
+<div class="film"><video preload="none" playsinline poster="assets/numa/poster.webp" aria-label="Demonstração visual do Numa no notebook e no celular, sem áudio" aria-describedby="resumo"></video><button type="button" id="play"><span aria-hidden="true">▶</span> Ver projeto · 0:33</button></div>
+<details id="resumo"><summary>Descrição do vídeo · 33 segundos · sem áudio</summary><p>O Moto G5 lê o QR Code do notebook. No editor, o widget de música cobre a data e é movido para uma área livre. O celular passa a exibir uma paisagem em tela cheia. Em seguida, o pedido “Numa, abre o Figma pra mim” aguarda confirmação no PC. O usuário autoriza uma vez, o celular confirma a abertura e o relatório mostra os pedidos da semana. A apresentação termina com a marca de Mateus Miguel.</p></details>
+<div class="line"><h2>Duas telas, dois papéis</h2><span class="small">01 / Numa</span></div>
+<div class="story"><article><h3>Na mesa, basta um olhar</h3><p>Parti de um Moto G5 na horizontal. Se eu precisasse pegar o aparelho para ajustar cada detalhe, ele perderia parte da utilidade como display. Reservei a tela pequena para o relógio, a mídia e as respostas curtas.</p></article><article><h3>No PC, a decisão</h3><p>Levei a edição do layout e as permissões para o computador. Um comando de voz pode chegar de qualquer pessoa por perto. Por isso, o dono do PC escolhe quais ações bloquear, liberar ou confirmar a cada pedido.</p></article></div>
+<div class="line"><h2>Sistema de design</h2><span class="small">02 / Numa</span></div><div class="screens"><figure><a href="assets/numa/cores.webp" target="_blank" rel="noopener" aria-label="Ampliar Cor e contraste em nova aba"><img loading="lazy" src="assets/numa/cores.webp" alt="Paleta do Numa e exemplos em fundo claro e escuro."></a><figcaption><strong>Cor e contraste ↗</strong>Grafite e porcelana separam as superfícies. O âmbar destaca a atividade de voz.</figcaption></figure><figure><a href="assets/numa/componentes.webp" target="_blank" rel="noopener" aria-label="Ampliar Controles do display em nova aba"><img loading="lazy" src="assets/numa/componentes.webp" alt="Controles ativos e inativos, seletores de perfil e variações do botão de aplicar."></a><figcaption><strong>Controles do display ↗</strong>Cada widget tem ícone, nome e estado. Os controles mantêm o mesmo alinhamento quando a seleção muda.</figcaption></figure></div>
+<div class="line"><h2>Do editor à mesa</h2><span class="small">03 / Numa</span></div><div class="screens"><figure><a href="assets/numa/editor.webp" target="_blank" rel="noopener" aria-label="Ampliar Ajustar antes de enviar em nova aba"><img loading="lazy" src="assets/numa/editor.webp" alt="Editor do Numa com música selecionada e campos de posição e tamanho."></a><figcaption><strong>Ajustar antes de enviar ↗</strong>O editor sinaliza quando um widget cobre o relógio. É possível mover pelas alças, pelas setas ou pelos campos de posição.</figcaption></figure><figure><a href="assets/numa/gif.webp" target="_blank" rel="noopener" aria-label="Ampliar Deixar só a mídia em nova aba"><img loading="lazy" src="assets/numa/gif.webp" alt="Prévia de um GIF de pôr do sol, com repetição ativa e indicador de voz oculto."></a><figcaption><strong>Deixar só a mídia ↗</strong>O modo tela cheia esconde os widgets sem apagar a composição. A pessoa pode voltar ao layout anterior.</figcaption></figure><figure><a href="assets/numa/voz.webp" target="_blank" rel="noopener" aria-label="Ampliar Pedir pelo celular em nova aba"><img loading="lazy" src="assets/numa/voz.webp" alt="Numa pede a confirmação no computador com 24 segundos restantes."></a><figcaption><strong>Pedir pelo celular ↗</strong>A pessoa acompanha a transcrição e pode cancelar enquanto aguarda a decisão no PC.</figcaption></figure><figure><a href="assets/numa/display.webp" target="_blank" rel="noopener" aria-label="Ampliar Voltar ao display em nova aba"><img loading="lazy" src="assets/numa/display.webp" alt="Relógio, temperatura e música sobre um fundo de dunas."></a><figcaption><strong>Voltar ao display ↗</strong>Depois da resposta, a tela volta a mostrar o que estava na mesa antes do pedido.</figcaption></figure></div>
+<div class="line"><h2>Uma autorização por vez</h2><span class="small">04 / Numa</span></div><div class="screens"><figure><a href="assets/numa/aprovar.webp" target="_blank" rel="noopener" aria-label="Ampliar Antes de executar em nova aba"><img loading="lazy" src="assets/numa/aprovar.webp" alt="Pedido de abertura do Figma com opções de recusar ou permitir uma vez."></a><figcaption><strong>Antes de executar ↗</strong>O PC identifica a origem do pedido e o app que será aberto. Se o tempo acabar, o comando é cancelado.</figcaption></figure><figure><a href="assets/numa/dados.webp" target="_blank" rel="noopener" aria-label="Ampliar Depois de executar em nova aba"><img loading="lazy" src="assets/numa/dados.webp" alt="Preferências de armazenamento e exclusão automática do texto."></a><figcaption><strong>Depois de executar ↗</strong>Separei a transcrição do registro da ação. Assim, a pessoa pode apagar a conversa e ainda conferir o resultado.</figcaption></figure></div>
+<div class="line"><h2>O que falta validar</h2><span class="small">05 / Numa</span></div><p class="copytext">Este conceito usa telas estáticas e dados ilustrativos. Em um teste de uso, eu observaria se as pessoas conseguem conectar o celular sem câmera, recuperar o layout depois de exibir um GIF e explicar o que “Permitir uma vez” autoriza.</p>
+<div class="credits"><span>Mateus Miguel · UX/UI Design · 2026</span><a href="./#projetos">Ver outros projetos ↗</a></div></main><script>
+const play=document.querySelector('#play'),video=document.querySelector('video');
+play.onclick=async()=>{
+play.disabled=true;play.textContent='Carregando…';
+try{
+const parts=await Promise.all([0,1,2].map(async n=>{
+const res=await fetch('assets/numa/filme-'+n+'.bin');
+if(!res.ok)throw Error();
+return res.arrayBuffer()
+}));
+const movie=new Blob(parts,{type:'video/mp4'});
+if(movie.size!==13349312)throw Error();
+video.src=URL.createObjectURL(movie);video.controls=true;play.hidden=true;video.focus();await video.play().catch(()=>{});
+}catch{play.disabled=false;play.textContent='Tentar novamente'}
+}
+</script></body></html>
