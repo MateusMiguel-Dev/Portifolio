@@ -1,0 +1,42 @@
+/* Final accessibility and layout consistency, preserving the Swiss editorial palette. */
+.skip-link{position:fixed;z-index:100;top:12px;left:12px;background:var(--bg);color:var(--fg);padding:12px 18px;border:2px solid var(--accent);transform:translateY(-180%);font-weight:700}
+.skip-link:focus{transform:none}
+.language-note{font-size:14px;color:var(--muted);margin-top:8px}
+.language-note[hidden]{display:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+#inicio:focus{outline:none}
+.case-page,.case-page section,main.wrap,.intro,.title,.case-title{min-width:0}
+.case-film video,.film video,.case-motion video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.case-film,.film,.case-motion{max-width:100%}
+.case-play,.film button,#play,.article-close{min-height:44px;min-width:44px}
+.case-video-desc summary,details summary{min-height:44px;display:list-item;padding-block:10px;cursor:pointer}
+.case-top a,.top a{min-height:44px;display:inline-flex;align-items:center}
+.ipe-window img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.ipe-window{background:var(--bg);contain:layout paint}
+.case-page figure,.pair>*{min-width:0}
+.case-page p,.blog-body h4,.contact-link{overflow-wrap:anywhere}
+@media(max-width:600px){
+ .case-page,main:not(#mainContent){width:92%;max-width:100%}
+ .case-title h1,.title h1,.intro h1{overflow-wrap:break-word}
+ .core-case .case-title h1{font-size:clamp(40px,12vw,70px)}
+ .article-drawer{padding:22px 18px}
+ .article-drawer-head{gap:12px}
+ .cta-row .btn{min-height:48px}
+ .cta-box .contact-links{display:flex;flex-direction:column;align-items:stretch}
+ .cta-box .contact-link{justify-content:space-between;max-width:100%}
+}
+@media(max-width:360px){
+ .header-right{gap:0}
+ header .wrap{width:94%}
+ .header-right .icon-btn,.header-right .lang-switch,.header-right .burger{min-width:44px}
+ .hero .name{font-size:19.7vw}
+}
+@media(prefers-reduced-motion:no-preference){
+ /* A finite entrance and pointer interaction rather than perpetual idle motion. */
+ .hero-art-frame{animation:statue-arrival 1.15s cubic-bezier(.16,1,.3,1) both}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .hero-art,.hero-art-frame,.project-thumb img,.project-thumb .orbit-devices{transform:none!important;translate:none!important}
+}
