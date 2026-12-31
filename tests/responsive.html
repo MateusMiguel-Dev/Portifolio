@@ -1,0 +1,17 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>QA responsivo · Mateus Miguel</title>
+<style>body{font:16px/1.5 system-ui;background:#f8f6ed;color:#111;margin:24px}h1{font-size:24px}table{border-collapse:collapse;width:100%;max-width:850px}th,td{padding:8px 12px;border-bottom:1px solid #b5b5ab;text-align:left}.ok{color:#17613a}.fail{color:#a22323}iframe{display:block;width:390px;max-width:100%;height:780px;border:1px solid #777}#workers{position:absolute;left:-10000px;top:0;pointer-events:none}#workers iframe{max-width:none;height:700px}select,label{font:inherit}#view{overflow:auto;margin-top:20px}</style>
+<h1>Teste de regressão responsiva</h1>
+<p>Verificação automatizada de overflow horizontal, título, regiões principais.</p>
+<p id="status" role="status">Executando testes...</p>
+<table><thead><tr><th>Página</th><th>320 px</th><th>390 px</th><th>768 px</th></tr></thead><tbody id="results"></tbody></table>
+<div id="view"><label>Prévia a 390 px <select id="page"></select></label><iframe title="Prévia mobile" id="preview" src="../?qa=preview"></iframe></div>
+<div id="workers" aria-hidden="true"></div>
+<script>
+const pages=['index.html','ipe-core.html','index-core.html','numa.html','doomsday.html','dobra.html','veria.html','lastro.html'],widths=[320,390,768],jobs=[];
+const tbody=document.getElementById('results'), page=document.getElementById('page');
+for(const p of pages){const row=document.createElement('tr');const th=document.createElement('th');th.textContent=p;row.append(th);for(const width of widths){const td=document.createElement('td');td.textContent='…';row.append(td);jobs.push({p,width,td})}tbody.append(row);const opt=document.createElement('option');opt.value=p;opt.textContent=p;page.append(opt)}
+page.onchange=()=>document.getElementById('preview').src='../'+page.value+'?qa=preview';
+let passed=0, done=0;
+async function check({p,width,td}){const frame=document.createElement('iframe');frame.style.width=width+'px';frame.width=width;frame.title='Teste '+p+' '+width;document.getElementById('workers').append(frame);try{await new Promise(resolve=>{let timer=setTimeout(resolve,10000);frame.onload=()=>{clearTimeout(timer);resolve()};frame.src='../'+p+'?qa=1'});await new Promise(r=>setTimeout(r,200));const d=frame.contentDocument,w=frame.contentWindow.innerWidth,scroll=d.documentElement.scrollWidth;const ok=!!d.querySelector('h1')&&!!d.querySelector('main')&&scroll<=w+1;td.textContent=ok?'OK':(scroll>w+1?scroll+' / '+w:'Estrutura');td.className=ok?'ok':'fail';if(ok)passed++;}catch(e){td.textContent='Erro';td.className='fail'}finally{frame.remove();done++;document.getElementById('status').textContent=done+' / '+jobs.length+' testes concluídos · '+passed+' sem overflow'} }
+(async()=>{let remaining=jobs.slice();await Promise.all(Array.from({length:3},async()=>{while(remaining.length)await check(remaining.shift())}));})();
+</script></html>

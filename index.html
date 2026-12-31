@@ -1107,6 +1107,11 @@ const aboutTranslations = {
     document.getElementById('skipLink').textContent=english?'Skip to content':'Pular para o conteúdo';
     document.getElementById('caseLanguageNote').hidden=!english;
     document.getElementById('backToTop').setAttribute('aria-label',english?'Back to top':'Voltar ao topo');
+    document.querySelectorAll('.period').forEach(item=>{item.textContent=item.textContent.replace(english?/atualmente/gi:/present/gi,english?'present':'atualmente')});
+    const copyright=document.querySelector('footer .copy'); if(copyright)copyright.textContent=english?'2026 Mateus Miguel. All rights reserved.':'2026 Mateus Miguel. Todos os direitos reservados.';
+    const labelsEN=['Ipê Core: original Figma designs on laptop and phone.','Index Core: original Figma designs on laptop and phone.','Numa: PC monitoring on laptop and CPU, RAM and disk indicators on phone.','Avengers Doomsday on laptop and phone.','Dobra: wardrobe inventory on laptop and phone.','Véria: fashion campaign on laptop and collection on phone.','Lastro: proposal management on laptop and credit simulation on phone.'];
+    document.querySelectorAll('.project-card .orbit-devices').forEach((item,i)=>{if(!item.dataset.labelPt)item.dataset.labelPt=item.getAttribute('aria-label')||'';if(labelsEN[i])item.setAttribute('aria-label',english?labelsEN[i]:item.dataset.labelPt)});
+
     document.querySelector('#gallery').textContent=english?'Gallery':'Galeria';
     document.querySelector('#list').textContent=english?'List':'Lista';
     document.querySelector('#labsTitle').textContent=english?'Tools':'Ferramentas'
