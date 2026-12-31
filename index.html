@@ -16,6 +16,10 @@
 <link rel="stylesheet" href="swiss.css?v=editorial8">
 <script>try{if(localStorage.getItem('portfolio-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 
+<style>.project-thumb.lastro-preview{position:relative;overflow:hidden;background:#d6e7e3;color:#172f30;padding:5%;display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,24%);gap:0;align-items:end;min-height:0}.lastro-preview .demo-desk{background:#f6f9f8;border:1px solid #a7bdb8;border-radius:10px;box-shadow:0 17px 40px #173b3728;overflow:hidden;font:500 clamp(6px,1.15vw,12px)/1.3 Inter,Arial,sans-serif;letter-spacing:0;display:grid;grid-template-columns:23% 1fr;align-self:center;min-width:0}.lastro-preview .demo-side{background:#153837;color:#d8e7e3;padding:7% 8%}.lastro-preview .demo-logo{font-weight:850;font-size:1.5em;color:white}.lastro-preview .demo-side p{margin-top:18%;opacity:.86}.lastro-preview .demo-side p.selected{padding:8%;background:#28504e;border-radius:4px;color:#c8f5b5}.lastro-preview .demo-main{padding:5%;min-width:0}.lastro-preview .demo-main h2{font:750 1.55em/1.25 Inter,Arial,sans-serif;letter-spacing:-.04em;max-width:none;margin-bottom:5%}.lastro-preview .demo-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:3% 0 6%}.lastro-preview .demo-metrics div{padding:10%;border:1px solid #d7e2df;background:white;border-radius:5px}.lastro-preview .demo-metrics strong{display:block;font-size:1.7em;margin-top:12%}.lastro-preview .demo-table{background:white;border:1px solid #d7e2df;border-radius:5px;padding:4%}.lastro-preview .demo-table p{padding:4% 0;border-bottom:1px solid #e3e9e6;display:flex;justify-content:space-between;gap:4%}.lastro-preview .demo-table p:last-child{border:0}.lastro-preview .demo-table span{color:#376d58}.lastro-preview .demo-phone{position:relative;background:#f9fbfa;border:4px solid #1b3735;border-radius:clamp(12px,2vw,30px);box-shadow:0 14px 30px #12342e50;padding:9%;margin-left:-4%;transform:translateX(-5%);font:500 clamp(5px,.95vw,10px)/1.3 Inter,Arial,sans-serif;letter-spacing:0}.lastro-preview .demo-phone h3{font:750 1.6em/1.12 Inter,Arial,sans-serif;letter-spacing:-.04em;margin:14% 0}.lastro-preview .demo-phone strong{display:block;font-size:1.8em;margin:8% 0 5%}.lastro-preview .demo-phone .lastro-preview .demo-line{height:3px;background:linear-gradient(to right,#1d6554 55%,#e0e8e5 55%);margin:10% 0}.lastro-preview .demo-phone .lastro-preview .demo-action{background:#153837;color:#e4fabb;text-align:center;padding:9% 5%;border-radius:5px;margin-top:15%}
+.listing .project-thumb.lastro-preview{display:none}.lastro-preview{box-sizing:border-box}.lastro-preview .demo-desk,.lastro-preview .demo-phone{min-width:0}.lastro-preview .demo-main h2{color:#172f30}.lastro-preview .demo-phone h3{color:#172f30}.lastro-preview .demo-side p{color:#d8e7e3}.lastro-preview .demo-table p{color:#172f30}.lastro-preview .demo-phone p.demo-action{color:#e4fabb}
+@media(max-width:420px){.lastro-preview .demo-side{display:none}.lastro-preview .demo-desk{grid-template-columns:1fr}.lastro-preview .demo-phone{border-width:3px}}
+</style>
 </head>
 <body>
 
@@ -226,6 +230,20 @@
           <div class="project-title-row"><h3>VÉRIA</h3><span aria-hidden="true">→</span></div>
           <p>Loja de moda feminina com campanha de coleção, guia de medidas e cálculo de entrega.</p>
           <div class="tag-row"><span class="tag">Projeto autoral</span><span class="tag">E-commerce</span></div>
+        </div>
+      </a>
+
+      <a class="project-card" href="lastro.html">
+        <div class="project-thumb lastro-preview" aria-label="Prévia ilustrativa do backoffice e da jornada de simulação de crédito">
+<div class="demo-desk" aria-hidden="true"><div class="demo-side"><div class="demo-logo">Lastro.</div><p>Visão geral</p><p class="selected">Propostas</p><p>Histórico</p></div><div class="demo-main"><h2>Gestão de propostas</h2><div class="demo-metrics"><div>Em análise<strong>04</strong></div><div>Pendências<strong>02</strong></div><div>Concluídas<strong>04</strong></div></div><div class="demo-table"><p><b>Proposta</b><b>Status</b></p><p>LT-1048 · Marina A.<span>Em análise</span></p><p>LT-1047 · André B.<span>Pendência</span></p><p>LT-1046 · Sofia C.<span>Aprovada</span></p><p>LT-1045 · Gabriel D.<span>Em análise</span></p></div></div></div>
+<div class="demo-phone" aria-hidden="true"><b>Lastro.</b><h3>Seu crédito, do seu jeito.</h3><small>Quanto você precisa?</small><strong>R$ 5.000</strong><div class="demo-line"></div><small>Prazo · 12 meses</small><p class="demo-action">Continuar →</p></div>
+</div>
+
+        <div class="project-body">
+          <div class="project-index">05</div>
+          <div class="project-title-row"><h3>Lastro.</h3><span aria-hidden="true">↗</span></div>
+          <p>Estudo autoral inspirado em uma experiência de projeto no setor financeiro: jornada de crédito e backoffice integrados.</p>
+          <div class="tag-row"><span class="tag">Estudo autoral</span><span class="tag">App + Backoffice</span></div>
         </div>
       </a>
 
@@ -848,6 +866,8 @@
 projectTranslations.en.unshift(["A responsive film site for watching the trailer and browsing stills and posters. Project in Portuguese.","Concept project","Entertainment"]);
   projectTranslations.pt.unshift(["Um celular antigo vira assistente de voz e monitor do PC. Acompanhe CPU, RAM e disco sem sair do que está fazendo.","Projeto conceitual","Desktop e mobile"]);
   projectTranslations.en.unshift(["An old phone becomes a voice assistant and PC monitor. Check CPU, RAM and disk activity without switching windows.","Concept project","Desktop & mobile"]);
+projectTranslations.pt.push(["Estudo autoral inspirado em uma experiência de projeto no setor financeiro: jornada de crédito e backoffice integrados.","Estudo autoral","App + Backoffice"]);
+projectTranslations.en.push(["Independent study inspired by a financial-sector project experience: integrated credit journey and backoffice. Case study in Portuguese.","Independent study","App + Backoffice"]);
 const aboutTranslations = {
   "pt": [
     "Sou UX/UI designer. Gosto de descobrir onde uma tarefa trava e desenhar caminhos mais simples para quem está do outro lado da tela.",
